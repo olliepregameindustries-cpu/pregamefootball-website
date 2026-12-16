@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PreGame Football</title>
+<style>html,body{margin:0;background:#07090b;color:#c9d6dd;font:16px/1.5 system-ui,sans-serif}p{text-align:center;padding:80px 20px}a{color:#4dc9f6}</style>
+<script>
+// Old booking-site links (emails, Stripe, sign-up links you've shared) land here.
+// Send each one to the matching page on the new site.
+(function () {
+  var base = location.hostname.slice(-10) === '.github.io' ? '/pregamefootball-website' : '';
+  var path = location.pathname;
+  if (base && path.indexOf(base) === 0) path = path.slice(base.length);
+  path = path.replace(/\/+$/, '').toLowerCase() || '/';
+  var q = location.search ? location.search.slice(1) : '';
+  var withQ = function (h) { return h + (q ? '?' + q : ''); };
+  var m, hash = 'home';
+  if (/^\/(admin|oauth)(\/|$)/.test(path)) {
+    location.replace('https://pregame-skill-train.base44.app' + location.pathname.slice(base.length) + location.search);
+    return;
+  }
+  if (path === '/payment-success') hash = withQ('payment-success');
+  else if (path === '/subscribe') hash = withQ('subscribe');
+  else if ((m = path.match(/^\/book\/([^/]+)\/direct$/))) hash = withQ('direct/' + m[1]);
+  else if ((m = path.match(/^\/book\/([^/]+)\/at-session$/))) hash = withQ('at-session/' + m[1]);
+  else if ((m = path.match(/^\/book\/([^/]+)(\/signup)?$/))) hash = 'book-' + m[1];
+  else if (path === '/book-sessions' || path === '/sessions' || path === '/register' || path === '/group-signup') hash = 'group-sessions';
+  else if (path === '/my-account' || path === '/group-portal') hash = 'account';
+  else if (path === '/products' || path === '/kit') hash = 'kit';
+  else if (path === '/analysis/success') hash = withQ('analysis-success');
+  else if (path === '/analysis') hash = withQ('analysis-signup');
+  else if (path === '/terms' || path === '/termsconditions') hash = 'terms';
+  else if (path === '/about') hash = 'about';
+  location.replace(base + '/#' + hash);
+})();
+</script>
+</head>
+<body><p>Taking you to PreGame Football… <a href="/">Continue</a></p></body>
+</html>

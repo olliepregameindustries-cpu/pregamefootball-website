@@ -229,7 +229,7 @@ nav.main a[aria-current=page]{color:#fff;border-color:var(--blue)}
 </style>
 <section id="p-match-analysis" class="hide">
  <div class="ph"><div class="wrap"><div class="split"><div><p class="kick">Match Analysis</p><h1>See their game through a <em>coach’s eyes</em></h1><p>Personal analysis of your child’s real matches, with clear coaching points and one focus at a time, so every game becomes a step forward.</p>
-  <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:26px"><a class="btn pri" href="mailto:info@pregamefootball.com?subject=Match%20analysis" data-ma>Enquire about match analysis →</a><span id="maPrice2" style="font-weight:700"></span></div></div><div class="pic"><img src="img/coach-balls.jpg" alt="PreGame coach watching play, holding two footballs" loading="lazy" style="object-position:50% 30%"></div></div></div></div>
+  <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:26px"><a class="btn pri" href="#analysis-signup">Sign up for match analysis →</a><span id="maPrice2" style="font-weight:700"></span></div></div><div class="pic"><img src="img/coach-balls.jpg" alt="PreGame coach watching play, holding two footballs" loading="lazy" style="object-position:50% 30%"></div></div></div></div>
  <div class="band" style="padding-top:40px"><div class="wrap">
   <h2 class="h2">How it <em>works</em></h2>
   <div class="steps">
@@ -247,7 +247,7 @@ nav.main a[aria-current=page]{color:#fff;border-color:var(--blue)}
    <div class="row"><div><span class="n">04</span>Next focus</div><div>One clear thing to work on, why it matters, and a thought to take into training and match day.</div></div>
   </div>
  </div></div>
- <div class="band" style="padding-top:0"><div class="wrap"><div class="cta"><h2 class="h2">Get their first report</h2><p>Sign up in a couple of minutes, then send us their next game.</p><a class="btn" href="mailto:info@pregamefootball.com?subject=Match%20analysis" data-ma>Enquire about match analysis →</a></div></div></div>
+ <div class="band" style="padding-top:0"><div class="wrap"><div class="cta"><h2 class="h2">Get their first report</h2><p>Sign up in a couple of minutes, then send us their next game.</p><a class="btn" href="#analysis-signup">Sign up for match analysis →</a></div></div></div>
 </section>
 
 <section id="p-about" class="hide">
@@ -293,6 +293,13 @@ nav.main a[aria-current=page]{color:#fff;border-color:var(--blue)}
 .modal>div{background:#0f151a;border:1px solid var(--line);border-radius:18px;max-width:720px;width:100%;max-height:86vh;overflow:auto;padding:clamp(22px,4vw,36px)}
 .modal h2{font-size:34px;text-transform:uppercase;margin-bottom:10px}.modal h3{font-size:22px;margin:20px 0 6px;text-transform:uppercase}
 .modal p{color:#c9d6dd;font-size:15px}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid #1f2a33;border-top-color:var(--blue);margin:0 auto 18px;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.kitrow{border:1px solid var(--line);background:#0c1116;border-radius:16px;padding:16px;margin-bottom:14px}
+.kr1{display:flex;gap:14px;align-items:center;margin-bottom:12px}.kr1 img,.kr1>span{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#1a232b;flex:none}.kr1 b{display:block}.kr1 i{display:block;color:var(--blue);font-size:14px}.kr1 .pr{font-weight:700}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}.sizes button{min-height:44px;min-width:48px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#070b0e;color:#fff;font:600 15px Inter;cursor:pointer}.sizes button[aria-pressed=true]{background:var(--blue);color:#02131b;border-color:var(--blue)}
+.kitgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.kitcard{display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--line);background:#0c1116;border-radius:18px;padding:12px;color:#fff;font:inherit;cursor:pointer}.kitcard img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}.kitcard b{font-size:17px}.kitcard span{color:var(--blue);font-weight:700}.kitcard:hover{border-color:var(--blue)}
+
 .modal .bm{position:relative;max-width:640px}
 .bm .x{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:#1a232b;color:#fff;font-size:18px;cursor:pointer}
 .prog{display:flex;gap:6px;margin:4px 48px 22px 0}.prog i{flex:1;height:5px;border-radius:9px;background:#1f2a33}.prog i.on{background:var(--blue)}
@@ -307,6 +314,7 @@ nav.main a[aria-current=page]{color:#fff;border-color:var(--blue)}
 .bkc h3{font-size:28px;text-transform:uppercase}.bkc .meta{color:#c9d6dd;font-size:15px;margin:6px 0 14px}
 
 </style>
+<section id="p-flow" class="hide"><div class="wrap"><div class="bk" id="flowBody"></div></div></section>
 <section id="p-account" class="hide"><div class="wrap"><div class="bk" id="acBody"></div></div></section>
 <div class="modal hide" id="bookM" role="dialog" aria-modal="true" aria-label="Book a free taster"><div class="bm"><button class="x" id="bmX" aria-label="Close">✕</button><div id="bmBody"></div></div></div>
 <div class="modal hide" id="termsM" role="dialog" aria-modal="true" aria-labelledby="tmT"><div><div id="termsBody"><p>Loading…</p></div><button class="btn pri" id="termsClose" style="margin-top:16px">Close</button></div></div>
@@ -326,7 +334,7 @@ footer h4{margin:0 0 8px;font-size:15px}
  <div class="cols">
   <div><img id="logo3" alt="PreGame Football" style="width:72px;height:60px"><p class="mute" style="font-size:14px">Small-group football training and match analysis for young players in Essex.</p></div>
   <div><h4>Explore</h4><a href="#group-sessions">Group Sessions</a><a href="#match-analysis">Match Analysis</a><a href="#about">About</a></div>
-  <div><h4>Parents</h4><a href="#group-sessions">Book a free taster</a><a href="#account">My Account</a><a href="#terms" data-terms>Terms &amp; Conditions</a><a href="mailto:info@pregamefootball.com">info@pregamefootball.com</a></div>
+  <div><h4>Parents</h4><a href="#group-sessions">Book a free taster</a><a href="#account">My Account</a><a href="#kit">Kit shop</a><a href="#terms" data-terms>Terms &amp; Conditions</a><a href="mailto:info@pregamefootball.com">info@pregamefootball.com</a></div>
  </div>
  <div class="legal"><span>© <span id="yr"></span> PreGame Football</span></div>
 </div></footer>
@@ -375,7 +383,7 @@ function playerHtml(i){return `<div class="player" data-p="${i}"><div class="ph2
 const TK='pgf_token';
 let token=null,me=null;try{token=localStorage.getItem(TK)}catch(e){}
 const authH=()=>token?{...H,Authorization:'Bearer '+token}:H;
-async function call(path,opt={}){const r=await fetch(API+path,{method:opt.method||'GET',headers:opt.auth===false?H:authH(),body:opt.body?JSON.stringify(opt.body):undefined});let d={};try{d=await r.json()}catch(e){}
+async function call(path,opt={}){const r=await fetch(API+path,{method:opt.method||'GET',headers:{...(opt.auth===false?H:authH()),...(opt.headers||{})},body:opt.body?JSON.stringify(opt.body):undefined});let d={};try{d=await r.json()}catch(e){}
  if(!r.ok||(d&&d.error)){const m=(d&&(d.message||d.detail||d.error))||('Error '+r.status);const e=new Error(typeof m==='string'?m:JSON.stringify(m));e.status=r.status;throw e}return d}
 function setToken(t){token=t;try{t?localStorage.setItem(TK,t):localStorage.removeItem(TK)}catch(e){}}
 async function whoami(){if(!token)return null;try{me=await call('/entities/User/me');return me}catch(e){if(e.status===401||e.status===403)setToken(null);me=null;return null}}
@@ -472,7 +480,7 @@ async function drawAccount(){const el=$('#acBody');el.innerHTML='<p class="mute"
  }catch(x){$('#acList').innerHTML=errBox('Couldn’t load your bookings ('+x.message+'). Please try again.')}
 }
 $('#acBody').addEventListener('click',async e=>{const j=e.target.closest('[data-join]'),u=e.target.closest('[data-unsub]');
- if(j){j.disabled=true;j.textContent='Opening secure payment…';try{const d=await call('/functions/createGroupCheckout',{method:'POST',body:{playerId:j.dataset.join}});const url=d.url||(d.data&&d.data.url);if(!/^https:\/\/checkout\.stripe\.com\//.test(url||''))throw new Error('Payment page unavailable');location.href=url}catch(x){j.disabled=false;j.textContent='Join now';$('#acMsg').innerHTML=errBox(x.message)}}
+ if(j){location.hash='subscribe?playerId='+encodeURIComponent(j.dataset.join);return}
  if(u){if(!u.dataset.sure){u.dataset.sure=1;u.textContent='Tap again to stop payments';u.style.color='#ffb3b3';return}u.disabled=true;try{await call('/functions/cancelGroupSubscription',{method:'POST',body:{playerId:u.dataset.unsub}});drawAccount()}catch(x){u.disabled=false;$('#acMsg').innerHTML=errBox(x.message)}}
 });
 
@@ -488,8 +496,125 @@ async function selfTest(){document.body.insertAdjacentHTML('afterbegin','<pre id
  try{const r=await fetch(API+'/functions/submitGroupSignup',{method:'POST',headers:H,body:'{}'});o.push('BOOKING: '+r.status+' '+(await r.text()).slice(0,120))}catch(e){o.push('BOOKING: blocked '+e)}
  $('#st').textContent=o.join('\n')}
 
-const pages=['home','group-sessions','match-analysis','about','account'];
-function route(){let h=location.hash.slice(1);if(h==='terms'){openTerms();return}if(h==='selftest'){selfTest();return}let p=pages.includes(h)?h:'home';if(h.startsWith('book-')){openBook(decodeURIComponent(h.slice(5)));return}if(p==='account')drawAccount();pages.forEach(x=>$('#p-'+x).classList.toggle('hide',x!==p));document.querySelectorAll('nav.main a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('#mnav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');scrollTo(0,0)}
+/* ---------- extra pages carried over from the old booking site ---------- */
+const FB=()=>$('#flowBody');
+const money=n=>'£'+Number(n||0).toFixed(2);
+const goStripe=url=>{if(!/^https:\/\/checkout\.stripe\.com\//.test(url||''))throw new Error('The payment page could not be opened. Please try again.');location.assign(url)};
+const urlOf=d=>d&&(d.url||(d.data&&d.data.url));
+const listOf=d=>Array.isArray(d)?d:(d&&(d.items||d.entities))||[];
+function sizeGroups(p){const g=(p&&p.sizeGroups||[]).filter(x=>(x&&x.sizes||[]).length);if(g.length)return g.map(x=>({title:(x.title||'').trim(),sizes:x.sizes}));if((p&&p.sizes||[]).length)return[{title:'',sizes:p.sizes}];return[]}
+const sizeLabel=(gs,sel)=>gs.map((g,i)=>sel[i]?(g.title?g.title+': '+sel[i]:sel[i]):null).filter(Boolean).join(', ');
+let KIT=null;async function kitProducts(){if(!KIT)KIT=listOf(await call('/entities/KitProduct')).filter(p=>!p.archived);return KIT}
+function loading(t){FB().innerHTML=`<div class="done" style="padding:80px 0"><div class="spin" aria-hidden="true"></div><p class="sub">${esc(t)}</p></div>`}
+function problem(t,back){FB().innerHTML=`<div class="done" style="padding:70px 0"><div class="tick" style="background:#3d1414;color:#ffb3b3">!</div><h2>Something went wrong</h2><p class="sub" style="max-width:44ch;margin:12px auto 24px">${esc(t)}</p><div class="row2" style="max-width:420px;margin:0 auto"><a class="btn pri" href="${back||'#home'}">${back==='#account'?'Go to My Account':'Back to the website'}</a><a class="btn ghost" href="mailto:info@pregamefootball.com">Email us</a></div></div>`}
+function needLogin(title,sub,then){FB().innerHTML=`<p class="kick">${esc(title)}</p><h1>Log in to continue</h1><p class="mute" style="margin:12px 0 24px">${esc(sub)}</p><div class="form" style="max-width:520px" id="flAcc"></div>`;accountForm($('#flAcc'),'login',()=>then())}
+
+/* kit add-ons shown before a sign-up payment */
+function addonsHtml(ps){return ps.map(p=>{const gs=sizeGroups(p);return `<div class="kitrow" data-k="${esc(p.id)}">
+ <div class="kr1">${p.photos&&p.photos[0]?`<img src="${esc(p.photos[0])}" alt="">`:'<span></span>'}<div><b>${esc(p.name)}</b>${p.statement?`<i>“${esc(p.statement)}”</i>`:''}<span class="pr">${money(p.price)}</span></div></div>
+ <div class="tabs" role="group" aria-label="Add ${esc(p.name)}"><button type="button" data-yes="1" aria-pressed="true">Yes, add it</button><button type="button" data-yes="0" aria-pressed="false">No thanks</button></div>
+ <div class="kopts">${gs.map((g,gi)=>`<div class="fld"><label>${g.title?esc(g.title)+' size':'Size'}</label><div class="sizes" data-g="${gi}">${g.sizes.map(s=>`<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`).join('')}
+ <div class="f2"><div class="fld"><label>Delivery</label><select data-ship><option value="next_session">Bring to next session (free)</option><option value="delivery">Home delivery (${money(p.deliveryFee)})</option></select></div><div class="fld"><label>Quantity</label><select data-q>${Array.from({length:10},(_,i)=>`<option>${i+1}</option>`).join('')}</select></div></div></div></div>`}).join('')+`<div class="hide" id="delBox"><div class="fld"><label for="dA">Delivery address</label><input id="dA"></div><div class="f2"><div class="fld"><label for="dP">Postcode</label><input id="dP"></div><div class="fld"><label for="dT">Phone</label><input id="dT" type="tel"></div></div></div><p class="mute" id="addTot" style="font-weight:700"></p>`}
+function wireAddons(box,ps,pre){const st={};ps.forEach(p=>st[p.id]={on:true,sz:sizeGroups(p).map(()=>''),ship:'next_session',q:1});
+ if(pre){box.querySelector('#dA').value=pre.addr||'';box.querySelector('#dP').value=pre.pc||'';box.querySelector('#dT').value=pre.tel||''}
+ const draw=()=>{let tot=0,del=false;ps.forEach(p=>{const s=st[p.id],r=box.querySelector(`[data-k="${CSS.escape(p.id)}"]`);r.querySelectorAll('[data-yes]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.yes==='1')===s.on)));r.querySelector('.kopts').classList.toggle('hide',!s.on);r.querySelectorAll('.sizes').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(s.sz[+g.dataset.g]===b.dataset.s))));if(s.on){tot+=p.price*s.q+(s.ship==='delivery'?Number(p.deliveryFee)||0:0);if(s.ship==='delivery')del=true}});box.querySelector('#delBox').classList.toggle('hide',!del);box.querySelector('#addTot').textContent=tot?`Kit added to your first payment: +${money(tot)}`:''};
+ box.addEventListener('click',e=>{const r=e.target.closest('[data-k]');if(!r)return;const s=st[r.dataset.k];const y=e.target.closest('[data-yes]');if(y){s.on=y.dataset.yes==='1';draw()}const z=e.target.closest('[data-s]');if(z){s.sz[+z.parentNode.dataset.g]=z.dataset.s;draw()}});
+ box.addEventListener('change',e=>{const r=e.target.closest('[data-k]');if(!r)return;const s=st[r.dataset.k];if(e.target.matches('[data-ship]'))s.ship=e.target.value;if(e.target.matches('[data-q]'))s.q=+e.target.value;draw()});
+ draw();
+ return{valid:()=>ps.every(p=>!st[p.id].on||st[p.id].sz.every(Boolean))&&(!ps.some(p=>st[p.id].on&&st[p.id].ship==='delivery')||(box.querySelector('#dA').value.trim()&&box.querySelector('#dP').value.trim())),
+  get:()=>ps.filter(p=>st[p.id].on).map(p=>{const s=st[p.id],o={productId:p.id,size:sizeLabel(sizeGroups(p),s.sz),quantity:s.q,shippingMethod:s.ship};if(s.ship==='delivery')Object.assign(o,{deliveryAddress:box.querySelector('#dA').value.trim(),deliveryPostcode:box.querySelector('#dP').value.trim(),customerPhone:box.querySelector('#dT').value.trim()});return o})}}
+
+/* 1. payment-success (group sign-up or kit order) */
+async function fPay(_,q){const pid=q.get('player_id'),oid=q.get('order_id'),cs=q.get('checkout_session_id');loading('Confirming your payment…');
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ if(oid){let o=null;for(let i=0;i<6&&!o;i++){try{o=await call('/entities/Order/'+encodeURIComponent(oid))}catch(e){await wait(2000)}}
+  FB().innerHTML=`<div class="done" style="padding:50px 0"><div class="tick">✓</div><h2>Order confirmed</h2><p class="sub" style="max-width:44ch;margin:12px auto 24px">Thank you. Your payment has been received and your kit is being prepared.</p>${o?`<div class="bkc" style="text-align:left;max-width:520px;margin:0 auto"><div class="meta" style="margin-top:0">Order #${esc(String(o.id).slice(-8).toUpperCase())}</div><h3>${esc(o.productName)}</h3><div class="meta">Qty ${esc(o.quantity)}${o.size?` · Size: ${esc(o.size)}`:''}<br>${o.shippingMethod==='delivery'?`Home delivery to ${esc(o.deliveryAddress)}, ${esc(o.deliveryPostcode)}`:'Bring to next training session (free)'}</div><b>Total paid ${money(o.totalAmount)}</b></div>`:''}<p class="sub" style="margin-top:20px">A confirmation email is on its way.</p><a class="btn pri" href="#home" style="margin-top:10px">Back to the website</a></div>`;return}
+ if(!pid||!cs){problem('We couldn’t find your payment details. If you’ve been charged, please email us and we’ll sort it out.');return}
+ for(let i=0;i<7;i++){try{const d=await call('/functions/confirmGroupPayment',{method:'POST',body:{playerId:pid,checkoutSessionId:cs}});if(d&&(d.success||(d.data&&d.data.success)))break}catch(e){}await wait(3000)}
+ FB().innerHTML=`<div class="done" style="padding:60px 0"><div class="tick">✓</div><h2>Payment confirmed</h2><p class="sub" style="max-width:44ch;margin:12px auto 24px">Thank you, your monthly membership is now active. A confirmation email is on its way.</p><div class="row2" style="max-width:420px;margin:0 auto"><a class="btn pri" href="#account">Go to My Account</a><a class="btn ghost" href="#home">Back to the website</a></div></div>`}
+
+/* 2. subscribe?playerId= (join after the taster, with optional kit) */
+async function fSubscribe(_,q){const pid=q.get('playerId');if(!pid){problem('This link is missing some details. Please log in to My Account to join.','#account');return}loading('Getting your sign-up ready…');
+ const go=async items=>{loading('Opening secure payment…');try{goStripe(urlOf(await call('/functions/createGroupCheckout',{method:'POST',body:{playerId:pid,signupProducts:items}})))}catch(e){problem(e.message,'#account')}};
+ let ps=[],pl=null;try{[ps,pl]=await Promise.all([kitProducts().then(a=>a.filter(p=>p.isSignupProduct)),call('/entities/GroupPlayer/'+encodeURIComponent(pid)).catch(()=>null)])}catch(e){}
+ if(!ps.length){go([]);return}
+ FB().innerHTML=`<p class="kick">Before you complete sign-up</p><h1>Would you like to add any kit?</h1><p class="mute" style="margin:12px 0 24px">Choose “Yes, add it” and a size for anything you’d like added to your first payment.</p><div class="form" id="adBox" style="max-width:640px">${addonsHtml(ps)}<div id="adErr"></div><button class="btn pri" id="adGo" style="width:100%;justify-content:center;min-height:56px">Continue to payment</button></div>`;
+ const box=$('#adBox'),A=wireAddons(box,ps,pl&&{addr:pl.parentAddress,pc:pl.postcode,tel:pl.parentPhone});
+ $('#adGo').addEventListener('click',()=>{if(!A.valid()){$('#adErr').innerHTML=errBox('Please choose a size for each item you’re adding, and a delivery address if you picked delivery.');return}go(A.get())})}
+
+/* 3. direct sign-up link from the admin (no taster, pay now) */
+async function fDirect(id,q){const first=q.get('firstSessionDate');loading('Loading…');let s,cd=5,ps=[];await whoami();
+ try{s=await call('/entities/GroupSession/'+encodeURIComponent(id))}catch(e){problem('We couldn’t find this group. Please check the link or email us.');return}
+ try{const b=listOf(await call('/entities/BrandingConfig'));if(b[0]&&b[0].chargeDay)cd=+b[0].chargeDay}catch(e){}
+ try{ps=(await kitProducts()).filter(p=>p.isSignupProduct)}catch(e){}
+ const fee=+s.monthlyFee||0,pro=(tot)=>{if(!first||!s.dayOfWeek)return 0;const di=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].indexOf(s.dayOfWeek);if(di<0)return 0;const c=Math.min(28,Math.max(1,cd)),st=new Date(first+'T00:00:00');let an=new Date(st.getFullYear(),st.getMonth(),c);if(an<st)an=new Date(st.getFullYear(),st.getMonth()+1,c);const wk=Math.round(tot*12/52*100)/100;let n=0;const cur=new Date(st);while(cur<an){if(cur.getDay()===di)n++;cur.setDate(cur.getDate()+1)}return Math.round(wk*n*100)/100};
+ const fl=first?new Date(first+'T00:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
+ FB().innerHTML=`<p class="kick">Sign up</p><h1>${esc(s.sessionName||s.ageGroup||'Group sessions')}</h1><p class="mute" style="margin:10px 0 4px">${esc(s.dayOfWeek)} ${esc(s.startTime)}–${esc(s.endTime)} · ${esc(s.venue)}</p>${fl?`<p style="color:var(--blue);font-weight:700;margin-bottom:22px">First session: ${esc(fl)}</p>`:''}
+ <form class="form" id="dsF" novalidate style="max-width:720px"><div id="dsErr"></div>
+ <fieldset><legend>Parent details</legend><div class="f2"><div class="fld"><label for="d1">First name</label><input id="d1" required autocomplete="given-name"></div><div class="fld"><label for="d2">Last name</label><input id="d2" required autocomplete="family-name"></div></div>
+ <div class="f2"><div class="fld"><label for="de">Email</label><input id="de" type="email" required autocomplete="email" value="${esc(me&&me.email||'')}"></div><div class="fld"><label for="dph">Phone number</label><input id="dph" type="tel" required autocomplete="tel"></div></div>
+ <div class="fld"><label for="dad">Home address</label><input id="dad" required autocomplete="street-address"></div><div class="f2"><div class="fld"><label for="dpc">Postcode</label><input id="dpc" required autocomplete="postal-code"></div><div class="fld"><label for="dar">Area</label><input id="dar" required></div></div></fieldset>
+ <fieldset><legend>Player details</legend><div id="dpl">${playerHtml(0)}</div><button type="button" class="linkbtn" id="dAdd">+ Add another player (20% off)</button></fieldset>
+ <fieldset><legend>Additional information</legend><label class="check"><input type="checkbox" id="dopt"> Please tick if you do not want your child in any photos or videos taken at the session</label><label class="check"><input type="checkbox" id="dterms" required> <span>I agree to the <a href="#terms" data-terms style="color:var(--blue)">terms and conditions</a></span></label><div class="fld" style="margin-top:14px"><label for="dnt">Anything else we should know? (optional)</label><input id="dnt"></div></fieldset>
+ <div class="bkc" id="dFees"></div>
+ ${ps.length?`<fieldset><legend>Optional kit</legend><div id="adBox">${addonsHtml(ps)}</div></fieldset>`:''}
+ <button class="btn pri" id="dGo" style="width:100%;justify-content:center;min-height:56px;font-size:17px">Continue to payment</button></form>`;
+ let n=1;const fees=()=>{const k=document.querySelectorAll('#dpl .player').length;const each=[...Array(k)].map((_,i)=>i?Math.round(fee*.8*100)/100:fee);const tot=Math.round(each.reduce((a,b)=>a+b,0)*100)/100,p=pro(tot);$('#dFees').innerHTML=`<h3 style="font-size:22px">Your fees</h3><div class="meta" style="margin-bottom:0">${each.map((f,i)=>`Player ${i+1}${i?' (20% off)':''}: ${money(f)}/month`).join('<br>')}<br><b style="color:#fff">Monthly total: ${money(tot)}/month</b>${p>0?`<br>One-off pro-rated fee until your first monthly payment: ${money(p)}`:''}</div>`};fees();
+ $('#dAdd').addEventListener('click',()=>{$('#dpl').insertAdjacentHTML('beforeend',playerHtml(n++));fees()});$('#dpl').addEventListener('click',e=>{if(e.target.closest('[data-rmp]')){e.target.closest('.player').remove();fees()}});
+ const A=ps.length?wireAddons($('#adBox'),ps):null;
+ $('#dsF').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,err=$('#dsErr');err.innerHTML='';const bad=[...f.querySelectorAll('[required]')].find(x=>x.type==='checkbox'?!x.checked:!x.value.trim());if(bad){err.innerHTML=errBox(bad.id==='dterms'?'Please agree to the terms and conditions.':'Please fill in every required box.');bad.focus();return}
+  if(A&&!A.valid()){err.innerHTML=errBox('Please choose a size for each kit item you’re adding, and a delivery address if you picked delivery.');err.scrollIntoView({block:'center'});return}
+  const btn=$('#dGo');btn.disabled=true;btn.textContent='Opening secure payment…';
+  try{goStripe(urlOf(await call('/functions/submitDirectSignup',{method:'POST',body:{sessionId:id,firstSessionDate:first,signupProducts:A?A.get():[],parentFirstName:f.d1.value.trim(),parentLastName:f.d2.value.trim(),parentEmail:f.de.value.trim(),parentPhone:f.dph.value.trim(),parentAddress:f.dad.value.trim(),postcode:f.dpc.value.trim(),area:f.dar.value.trim(),additionalNotes:f.dnt.value.trim(),termsAccepted:true,photoConsent:!$('#dopt').checked,players:[...f.querySelectorAll('.player')].map(p=>({playerFirstName:p.querySelector('[name=pf]').value.trim(),playerLastName:p.querySelector('[name=pl]').value.trim(),playerDob:p.querySelector('[name=pd]').value,abilityLevel:p.querySelector('[name=pa]').value,medicalConditions:p.querySelector('[name=pm]').value.trim(),emergencyContact:p.querySelector('[name=pe]').value.trim()}))}})))}
+  catch(x){btn.disabled=false;btn.textContent='Continue to payment';err.innerHTML=errBox('Sorry, that didn’t go through ('+x.message+'). Please try again.');err.scrollIntoView({block:'center'})}})}
+
+/* 4. at-session sign-up link (existing parent, log in, then pay) */
+async function fAtSession(id,q){const d=q.get('date');const run=async()=>{loading('Opening secure payment…');try{goStripe(urlOf(await call('/functions/createAtSessionCheckout',{method:'POST',body:{sessionId:id,firstSessionDate:d}})))}catch(e){problem(e.message,'#account')}};
+ if(await whoami())run();else needLogin('Sign up','Log in with the email you booked your taster with, then you’ll go straight to payment.',run)}
+
+/* 5. kit shop */
+async function fKit(){if(!await whoami()){needLogin('Kit shop','Log in so we can link your order to your account.',fKit);return}loading('Loading the kit shop…');let ps=[];try{ps=await kitProducts()}catch(e){problem('We couldn’t load the kit shop right now. Please try again.');return}
+ FB().innerHTML=`<p class="kick">Official PreGame kit</p><h1>Kit shop</h1><p class="mute" style="margin:12px 0 28px">Training gear for PreGame players. Get it delivered, or pick it up free at your next session.</p>${ps.length?`<div class="kitgrid">${ps.map(p=>`<button type="button" class="kitcard" data-kp="${esc(p.id)}">${p.photos&&p.photos[0]?`<img src="${esc(p.photos[0])}" alt="" loading="lazy">`:''}<b>${esc(p.name)}</b><span>${money(p.price)}</span></button>`).join('')}</div>`:'<p class="mute">No kit available right now. Check back soon.</p>'}<div id="kitBuy"></div>`;
+ FB().querySelectorAll('[data-kp]').forEach(b=>b.addEventListener('click',()=>kitBuy(ps.find(p=>p.id===b.dataset.kp))))}
+async function kitBuy(p){const gs=sizeGroups(p),sel=gs.map(()=>''),el=$('#kitBuy');let ship='next_session',qty=1,pl=null;
+ try{pl=listOf(await call('/entities/GroupPlayer?q='+encodeURIComponent(JSON.stringify({parentEmail:me.email}))))[0]||null}catch(e){}
+ el.innerHTML=`<div class="form" style="max-width:640px;margin-top:30px" id="kb"><h2 style="font-size:32px;text-transform:uppercase">${esc(p.name)}</h2>${p.statement?`<p style="color:var(--blue);font-style:italic">${esc(p.statement)}</p>`:''}${p.description?`<p class="mute">${esc(p.description)}</p>`:''}
+ ${gs.map((g,gi)=>`<div class="fld"><label>${g.title?esc(g.title)+' size':'Size'}</label><div class="sizes" data-g="${gi}">${g.sizes.map(s=>`<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`).join('')}
+ ${(p.sizeGuides||[]).map(g=>`<a class="linkbtn" href="${esc(g.fileUrl)}" target="_blank" rel="noopener">${esc(g.title||'Size guide')} ↗</a>`).join(' ')}
+ <div class="f2"><div class="fld"><label for="ks">Delivery</label><select id="ks"><option value="next_session">Bring to next session (free)</option><option value="delivery">Home delivery (${money(p.deliveryFee)})</option></select></div><div class="fld"><label for="kq">Quantity</label><select id="kq">${Array.from({length:20},(_,i)=>`<option>${i+1}</option>`).join('')}</select></div></div>
+ <div class="fld"><label for="kph">Phone</label><input id="kph" type="tel" value="${esc(pl&&pl.parentPhone||'')}"></div>
+ <div id="kdel" class="hide"><div class="fld"><label for="kad">Delivery address</label><input id="kad" value="${esc(pl&&pl.parentAddress||'')}"></div><div class="fld"><label for="kpc">Postcode</label><input id="kpc" value="${esc(pl&&pl.postcode||'')}"></div></div>
+ <div id="kErr"></div><button class="btn pri" id="kGo" style="width:100%;justify-content:center;min-height:56px"></button></div>`;
+ const tot=()=>{$('#kGo').textContent='Checkout · '+money(p.price*qty+(ship==='delivery'?Number(p.deliveryFee)||0:0))};tot();el.scrollIntoView({behavior:'smooth'});
+ el.querySelectorAll('.sizes').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;sel[+g.dataset.g]=b.dataset.s;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
+ $('#ks').addEventListener('change',e=>{ship=e.target.value;$('#kdel').classList.toggle('hide',ship!=='delivery');tot()});$('#kq').addEventListener('change',e=>{qty=+e.target.value;tot()});
+ $('#kGo').addEventListener('click',async()=>{const err=$('#kErr');err.innerHTML='';if(sel.some(s=>!s)){err.innerHTML=errBox('Please choose a size.');return}if(ship==='delivery'&&(!$('#kad').value.trim()||!$('#kpc').value.trim())){err.innerHTML=errBox('Please enter your delivery address and postcode.');return}
+  const b=$('#kGo');b.disabled=true;b.textContent='Opening secure payment…';
+  try{goStripe(urlOf(await call('/functions/createKitCheckout',{method:'POST',body:{productId:p.id,size:sizeLabel(gs,sel),quantity:qty,shippingMethod:ship,customerName:me.full_name||me.email,customerEmail:me.email,customerPhone:$('#kph').value.trim(),deliveryAddress:$('#kad').value.trim(),deliveryPostcode:$('#kpc').value.trim(),source:'kit_page',userId:me.id||''}})))}catch(x){b.disabled=false;tot();err.innerHTML=errBox(x.message)}})}
+
+/* 6. match analysis sign-up + success */
+async function fAnalysis(_,q){if(!await whoami()){needLogin('Match analysis','Create an account or log in, then fill in your child’s details.',()=>fAnalysis(_,q));return}loading('Loading…');let qt=null;try{qt=await call('/functions/analysisProgram',{method:'POST',body:{action:'quote'}});qt=qt.firstFee!=null?qt:(qt.data||null)}catch(e){}
+ const n=(me.full_name||'').trim().split(/\s+/);
+ FB().innerHTML=`<p class="kick">Match analysis</p><h1>Sign up</h1><p class="mute" style="margin:12px 0 22px">A coach watches your child’s games and sends a personal report with one clear focus each time.</p>${q.get('cancelled')?`<div class="err">Checkout was cancelled. You can try again below.</div>`:''}
+ ${qt?`<div class="bkc" style="max-width:720px"><h3 style="font-size:22px">Your plan</h3><div class="meta" style="margin-bottom:0">First payment today: <b style="color:var(--blue)">${money(qt.firstFee)}</b><br>Then each month: <b style="color:#fff">${money(qt.monthlyFee)}</b><br>Next monthly payment: ${esc(qt.firstMonthlyPaymentLabel||'')}<br><span style="font-size:14px">Your first payment covers the ${esc(qt.days)} day${qt.days===1?'':'s'} until the next collection date. After that, payments are taken on the ${esc(qt.chargeDayLabel||'')} of each month.</span></div></div>`:''}
+ <form class="form" id="anF" novalidate style="max-width:720px"><div id="anErr"></div>
+ <fieldset><legend>Parent details</legend><div class="f2"><div class="fld"><label for="a1">First name</label><input id="a1" required value="${esc(n[0]||'')}"></div><div class="fld"><label for="a2">Last name</label><input id="a2" required value="${esc(n.slice(1).join(' '))}"></div></div>
+ <div class="f2"><div class="fld"><label for="ae2">Email</label><input id="ae2" type="email" required value="${esc(me.email)}"></div><div class="fld"><label for="aph">Phone number</label><input id="aph" type="tel" required></div></div>
+ <div class="fld"><label for="aad">Home address</label><input id="aad" required></div><div class="f2"><div class="fld"><label for="apc">Postcode</label><input id="apc" required></div><div class="fld"><label for="aar">Area</label><input id="aar" required></div></div></fieldset>
+ <fieldset><legend>Player details</legend><div id="apl">${playerHtml(0)}</div></fieldset>
+ <fieldset><legend>Additional information</legend><label class="check"><input type="checkbox" id="aopt"> Please tick if you do not want your child in any photos or videos</label><div class="fld" style="margin-top:14px"><label for="ant">Anything else we should know? (optional)</label><input id="ant"></div></fieldset>
+ <button class="btn pri" id="aGo" style="width:100%;justify-content:center;min-height:56px;font-size:17px">Continue to payment</button></form>`;
+ $('#anF').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,err=$('#anErr');err.innerHTML='';const bad=[...f.querySelectorAll('[required]')].find(x=>!x.value.trim());if(bad){err.innerHTML=errBox('Please fill in every required box.');bad.focus();return}
+  const p=f.querySelector('.player'),v=k=>p.querySelector(`[name=${k}]`).value.trim(),btn=$('#aGo');btn.disabled=true;btn.textContent='Opening secure payment…';
+  try{goStripe(urlOf(await call('/functions/analysisProgram',{method:'POST',headers:{'X-Base44-App-Url':location.origin+'/'},body:{action:'checkout',signup:{playerName:(v('pf')+' '+v('pl')).trim(),playerDob:v('pd'),abilityLevel:v('pa'),parentName:(f.a1.value+' '+f.a2.value).trim(),parentEmail:f.ae2.value.trim(),parentPhone:f.aph.value.trim(),parentAddress:f.aad.value.trim(),postcode:f.apc.value.trim(),area:f.aar.value.trim(),medicalConditions:v('pm'),emergencyContact:v('pe'),photoConsent:!$('#aopt').checked,additionalNotes:f.ant.value.trim()}}})))}
+  catch(x){btn.disabled=false;btn.textContent='Continue to payment';err.innerHTML=errBox(x.message)}})}
+async function fAnalysisDone(_,q){const cs=q.get('checkout_session_id');if(!cs){problem('We couldn’t find your checkout. If you’ve been charged, please email us and we’ll sort it out.');return}loading('Confirming your sign-up…');let ok=false,msg='';try{const d=await call('/functions/analysisProgram',{method:'POST',body:{action:'confirm',checkoutSessionId:cs}});ok=!!(d.success||(d.data&&d.data.success))}catch(e){msg=e.message}
+ FB().innerHTML=`<div class="done" style="padding:60px 0"><div class="tick" ${ok?'':'style="background:#3a2c05;color:#ffd36b"'}>${ok?'✓':'…'}</div><h2>${ok?'Sign-up complete':'Payment still processing'}</h2><p class="sub" style="max-width:46ch;margin:12px auto 24px">${ok?'Thank you for joining match analysis. Your monthly payments will be collected automatically. Your coach will be in touch on WhatsApp as soon as possible.':esc(msg||'Your payment hasn’t cleared yet. Your sign-up will be confirmed automatically once it does.')}</p>${ok?'<a class="btn pri" href="#home">Back to the website</a>':`<button class="btn pri" id="anAgain">Check again</button>`}</div>`;
+ if(!ok)$('#anAgain').addEventListener('click',()=>fAnalysisDone(_,q))}
+const FLOWS={'payment-success':fPay,subscribe:fSubscribe,direct:fDirect,'at-session':fAtSession,kit:fKit,'analysis-signup':fAnalysis,'analysis-success':fAnalysisDone};
+
+const pages=['home','group-sessions','match-analysis','about','account','flow'];
+function route(){let h=decodeURIComponent(location.hash.slice(1));{const [hp,hq]=h.split('?'),[fk,fid]=hp.split('/');if(FLOWS[fk]){pages.forEach(x=>$('#p-'+x).classList.toggle('hide',x!=='flow'));document.querySelectorAll('nav.main a').forEach(a=>a.removeAttribute('aria-current'));$('#mnav').classList.remove('open');scrollTo(0,0);FLOWS[fk](fid&&decodeURIComponent(fid),new URLSearchParams(hq||''));return}}if(h==='terms'){openTerms();return}if(h==='selftest'){selfTest();return}let p=pages.includes(h)?h:'home';if(h.startsWith('book-')){openBook(decodeURIComponent(h.slice(5)));return}if(p==='account')drawAccount();pages.forEach(x=>$('#p-'+x).classList.toggle('hide',x!==p));document.querySelectorAll('nav.main a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('#mnav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 $('#burger').addEventListener('click',()=>{const o=$('#mnav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)});
 }

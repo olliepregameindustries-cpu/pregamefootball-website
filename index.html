@@ -71,6 +71,30 @@ nav.main a[aria-current=page]{color:#fff;border-color:var(--blue)}
 .hero .shot img,.pic img{width:100%;height:100%;object-fit:cover;display:block}
 .hero .shot::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);border-radius:22px}
 .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(77,201,246,.14);border:1px solid rgba(77,201,246,.5);color:#bdeeff;font-weight:700;font-size:14px;padding:8px 14px;border-radius:99px;text-decoration:none;margin-bottom:18px}
+/*hero-mobile*/
+.ticker,.hero .down{display:none}
+@keyframes tk{to{transform:translateX(-50%)}}
+@media(max-width:860px){
+ .ticker{display:block;overflow:hidden;background:var(--blue);color:#02131b;position:relative;z-index:2}
+ .ticker .tk{display:flex;width:max-content;animation:tk 22s linear infinite}
+ .ticker span{font:800 17px/1 'Barlow Condensed',Inter,sans-serif;text-transform:uppercase;letter-spacing:.02em;padding:13px 18px;white-space:nowrap}
+ .ticker span:nth-child(even)::before{content:"•";margin-right:18px;opacity:.6}
+ .hero{background:#07090b}
+ .hero .wrap{position:static;display:flex;flex-direction:column;justify-content:space-between;min-height:calc(100svh - 120px);padding-top:38px;padding-bottom:30px;gap:0}
+ .hero .htxt{position:relative;z-index:1;display:flex;flex-direction:column;flex:1}
+ .hero .shot{position:absolute;inset:0;max-width:none;aspect-ratio:auto;max-height:none;border-radius:0;box-shadow:none;z-index:0}
+ .hero .shot::after{border-radius:0;box-shadow:none;background:linear-gradient(180deg,rgba(7,9,11,.88) 0%,rgba(7,9,11,.6) 34%,rgba(7,9,11,.25) 58%,rgba(7,9,11,.55) 80%,rgba(7,9,11,.92) 100%)}
+ .hero .shot img{object-position:50% 40%}
+ .hero p.lead{text-shadow:0 2px 12px rgba(0,0,0,.8)}
+ .hero .pill{display:none}
+ .hero h1{font-size:clamp(54px,15.5vw,86px);line-height:.92}
+ .hero p.lead{font-size:17px;margin:20px 0 28px;color:#e3ecf1}
+ .hero .ctas{flex-direction:column;gap:12px;margin-top:auto}
+ .hero .ctas .btn{width:100%;justify-content:center;min-height:56px;font-size:17px;border-radius:12px}
+ .hero .ctas .btn.out{background:rgba(7,9,11,.55);backdrop-filter:blur(4px)}
+ .hero .down{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.8);background:none;color:#fff;margin-top:22px;cursor:pointer}
+}
+
 .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(77,201,246,.25)}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0;gap:26px}.hero .shot{justify-self:stretch;max-width:none;aspect-ratio:4/3;max-height:none}.hero .shot img{object-position:50% 35%}}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
@@ -104,12 +128,13 @@ nav.main a[aria-current=page]{color:#fff;border-color:var(--blue)}
 </style>
 <main>
 <section id="p-home">
- <div class="hero"><div class="wrap">
-  <div>
+ <div class="hero"><div class="ticker" aria-hidden="true"><div class="tk"><span>Book your free taster session ⚽</span><span>Spaces are limited</span><span>Book your free taster session ⚽</span><span>Spaces are limited</span><span>Book your free taster session ⚽</span><span>Spaces are limited</span><span>Book your free taster session ⚽</span><span>Spaces are limited</span></div></div><div class="wrap">
+  <div class="htxt">
    <a class="pill" href="#group-sessions">Book your free first taster session</a>
    <h1>Small groups.<br><em>High</em> intensity.</h1>
    <p class="lead">Elite small-group football training in Brentwood &amp; Blackmore. Fast, high-intensity sessions packed with touches, 1v1s and real coaching.</p>
    <div class="ctas"><a class="btn pri" href="#group-sessions">Book a free taster →</a><a class="btn out" href="#match-analysis">Match analysis</a></div>
+   <button class="down" type="button" aria-label="Scroll down"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
   </div>
   <div class="shot"><img src="img/hero.jpg" alt="Two young players battling for the ball while a PreGame coach watches" width="983" height="1600" fetchpriority="high"></div>
  </div></div>
@@ -375,6 +400,7 @@ function accountForm(el,mode,onDone,emailPre){
 /* ---------- booking overlay ---------- */
 const bm=$('#bookM'),bmBody=$('#bmBody');let bk=null;
 function closeBook(){bm.classList.add('hide');document.body.style.overflow='';if(location.hash.startsWith('#book-'))history.replaceState(null,'','#group-sessions')}
+document.querySelector('.hero .down')?.addEventListener('click',()=>document.querySelector('#p-home .band')?.scrollIntoView({behavior:'smooth'}));
 $('#bmX').addEventListener('click',closeBook);bm.addEventListener('click',e=>{if(e.target===bm)closeBook()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!bm.classList.contains('hide'))closeBook()});
 function prog(n){return `<div class="prog">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`}
 async function openBook(id){const g=GROUPS.find(x=>x.id===id);if(!g){location.hash='group-sessions';return}

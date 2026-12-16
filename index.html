@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PreGame Football</title>
+<meta name="description" content="High-intensity small-group football training and match analysis for young players in Brentwood and Blackmore, Essex. Book a free taster session online.">
+<meta name="x-old" content="The website for a youth football coaching business: small group training sessions for children and match analysis reports. Parents see every weekly group with its day, time, venue and price, and book a free taster, join match analysis or open their account. Black and sky-blue sports-club styling with training photos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07090b;--panel:#10151a;--ink:#f2f6f8;--mute:#9fb0bb;--line:#1f2a33;--blue:#4DC9F6;--deep:#0b77a8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+p{margin:0 0 1em}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.02;margin:0;letter-spacing:.005em}
+a{color:inherit}
+.wrap{max-width:1200px;margin:auto;padding:0 clamp(20px,4vw,48px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:99px;font-weight:700;text-decoration:none;font-size:16px;border:0;cursor:pointer}
+.btn.pri{background:var(--blue);color:#02131b}.btn.pri:hover{background:#6fd5fa}
+.btn.out{border:2px solid rgba(255,255,255,.25);color:#fff}.btn.out:hover{border-color:#fff}
+.kick{color:var(--blue);font-weight:700;font-size:14px;margin:0 0 10px}
+.mute{color:var(--mute)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:20;background:rgba(7,9,11,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;height:76px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.04em;font-size:14px}
+.brand img{width:50px;height:42px}
+nav.main{display:flex;gap:32px;margin-left:auto}
+.bar .acct{margin-left:8px}
+nav.main a{text-decoration:none;font-weight:600;font-size:15px;color:#c9d6dd;padding:6px 0;border-bottom:2px solid transparent}
+nav.main a[aria-current=page]{color:#fff;border-color:var(--blue)}
+.bar .acct{font-weight:600;font-size:15px;text-decoration:none;color:#c9d6dd}
+.burger{display:none;margin-left:auto;background:#1a232b;border:0;color:#fff;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
+.mnav{display:none;flex-direction:column;padding:6px 20px 14px;border-top:1px solid var(--line)}
+.mnav a{padding:12px 0;font-weight:600;text-decoration:none;font-size:17px}
+@media(max-width:900px){nav.main,.bar .acct,.bar .btn{display:none}.burger{display:block}.mnav.open{display:flex}}
+</style>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#home"><img id="logo" alt="" src="img/logo.png"><span>PREGAME FOOTBALL</span></a>
+  <nav class="main" aria-label="Main">
+   <a href="#home">Home</a><a href="#group-sessions">Group Sessions</a><a href="#match-analysis">Match Analysis</a><a href="#about">About</a>
+  </nav>
+  <a class="btn pri" href="#group-sessions" data-groups>Book a free taster</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+ </div>
+ <nav class="mnav" id="mnav" aria-label="Mobile">
+  <a href="#home">Home</a><a href="#group-sessions">Group Sessions</a><a href="#match-analysis">Match Analysis</a><a href="#about">About</a><a href="#group-sessions" style="color:var(--blue)">Book a free taster</a>
+ </nav>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 80% 10%,#0e3a50 0%,#07090b 60%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(30px,6vw,80px);align-items:center;min-height:min(84vh,760px);padding-top:clamp(40px,7vw,90px);padding-bottom:clamp(50px,7vw,90px)}
+.hero h1{font-size:clamp(44px,6vw,80px);font-weight:800;text-transform:uppercase}
+.hero h1 em{color:var(--blue);font-style:italic}
+.hero p.lead{font-size:clamp(18px,2vw,21px);color:#c9d6dd;max-width:36ch;margin:26px 0 34px;line-height:1.65}
+.hero h1{line-height:.98}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px}
+.facts b{display:block;font:800 34px/1 "Barlow Condensed";color:#fff}
+.facts span{font-size:13px;color:var(--mute)}
+.hero .shot{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;max-height:640px;justify-self:end;width:100%;max-width:500px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.hero .shot img,.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .shot::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);border-radius:22px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(77,201,246,.14);border:1px solid rgba(77,201,246,.5);color:#bdeeff;font-weight:700;font-size:14px;padding:8px 14px;border-radius:99px;text-decoration:none;margin-bottom:18px}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(77,201,246,.25)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0;gap:26px}.hero .shot{justify-self:stretch;max-width:none;aspect-ratio:4/3;max-height:none}.hero .shot img{object-position:50% 35%}}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.split .pic{border-radius:22px;overflow:hidden;aspect-ratio:4/5;max-height:620px}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:24px}.split .pic{aspect-ratio:4/3}}
+.svc .thumb{margin:calc(-1*clamp(24px,3vw,38px)) calc(-1*clamp(24px,3vw,38px)) 28px;aspect-ratio:16/9;overflow:hidden}.svc .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.svc a:hover .thumb img{transform:scale(1.04)}
+.svc a{overflow:hidden}
+.band{padding:clamp(64px,9vw,120px) 0}
+.band.alt{background:var(--panel)}
+.h2{font-size:clamp(36px,5vw,60px);font-weight:800;text-transform:uppercase;margin-bottom:22px}
+.h2 em{color:var(--blue);font-style:italic}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,32px);margin-top:40px}
+@media(max-width:760px){.svc{grid-template-columns:1fr}}
+.svc a{display:block;text-decoration:none;border-radius:20px;padding:clamp(24px,3vw,38px);border:1px solid var(--line);background:#0c1116;transition:border-color .2s}
+.svc a:hover{border-color:var(--blue)}
+.svc h3{font-size:36px;text-transform:uppercase;margin-bottom:8px}
+.svc .price{color:var(--blue);font-weight:700}
+.ticks{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:12px}
+.ticks li{display:flex;gap:10px;align-items:flex-start}
+.ticks li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.5 2.5L13 6.5' stroke='%2302131b' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+.go{color:var(--blue);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,36px);margin-top:40px;counter-reset:s}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.steps div{border-top:3px solid var(--blue);padding-top:16px}
+.steps div::before{counter-increment:s;content:counter(s,decimal-leading-zero);font:800 40px/1 "Barlow Condensed";color:var(--blue);display:block;margin-bottom:8px}
+.steps h3{font-size:24px;text-transform:uppercase;margin-bottom:6px}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+.cta{border-radius:28px;padding:clamp(48px,7vw,90px) clamp(24px,5vw,60px);text-align:center;background:linear-gradient(135deg,#0b77a8,#4DC9F6);color:#02131b}
+.cta .h2{color:#02131b}.cta p{font-size:18px;margin:0 0 24px}
+.cta .btn{background:#02131b;color:#fff}
+</style>
+<main>
+<section id="p-home">
+ <div class="hero"><div class="wrap">
+  <div>
+   <a class="pill" href="#group-sessions">Book your free first taster session</a>
+   <h1>Small groups.<br><em>High</em> intensity.</h1>
+   <p class="lead">Elite small-group football training in Brentwood &amp; Blackmore. Fast, high-intensity sessions packed with touches, 1v1s and real coaching.</p>
+   <div class="ctas"><a class="btn pri" href="#group-sessions">Book a free taster →</a><a class="btn out" href="#match-analysis">Match analysis</a></div>
+  </div>
+  <div class="shot"><img src="img/hero.jpg" alt="Two young players battling for the ball while a PreGame coach watches" width="983" height="1600" fetchpriority="high"></div>
+ </div></div>
+
+ <div class="band"><div class="wrap">
+  <p class="kick">What we do</p><h2 class="h2">Two ways to <em>get better</em></h2>
+  <div class="svc">
+   <a href="#group-sessions"><div class="thumb"><img src="img/kick.jpg" alt="A young player striking the ball at a floodlit session" loading="lazy" style="object-position:50% 40%"></div><h3>Group Sessions</h3><p class="mute">Weekly small-group training for all abilities, on a flexible monthly membership.</p>
+    <ul class="ticks"><li>Ball mastery and close control</li><li>Winning more 1v1 duels</li><li>Building confidence on the ball</li></ul>
+    <p class="price" id="gsPrice"></p><span class="go">See groups &amp; book a free taster →</span></a>
+   <a href="#match-analysis"><div class="thumb"><img src="img/coach-ball.jpg" alt="PreGame coach giving instructions with a ball" loading="lazy" style="object-position:50% 30%"></div><h3>Match Analysis</h3><p class="mute">Send us your child’s match and get a personal report from a coach, with one clear focus for the next game.</p>
+    <ul class="ticks"><li>The full game watched by a coach</li><li>Best moments with coaching points</li><li>A focus reviewed in every report</li></ul>
+    <p class="price" id="maPrice"></p><span class="go">How match analysis works →</span></a>
+  </div>
+ </div></div>
+
+ <div class="band alt"><div class="wrap split">
+  <div class="pic"><img src="img/dribble.jpg" alt="A player dribbling at speed with a coach close behind" loading="lazy"></div>
+  <div><p class="kick">Our sessions</p><h2 class="h2">All about <em>high intensity</em></h2>
+   <p style="font-size:18px;color:#c9d6dd">No standing in lines. Every PreGame session is fast, competitive and built around the ball, so players get more touches, more 1v1s and more decisions in an hour than most get in a week.</p>
+   <ul class="ticks"><li>Constant ball work and close control</li><li>1v1 and small-sided battles every session</li><li>Coaching on the move, not long talks</li></ul>
+   <a class="btn pri" href="#group-sessions">See all groups →</a></div>
+ </div></div>
+
+ <div class="band"><div class="wrap"><div class="cta"><h2 class="h2">Spaces are limited</h2><p>Our groups are kept small. Book your child’s free taster today.</p><a class="btn" href="#group-sessions">See all groups →</a></div></div></div>
+</section>
+
+<style>
+.ph{padding:clamp(48px,7vw,96px) 0 clamp(40px,5vw,64px);background:radial-gradient(120% 120% at 90% 0%,#0e3a50 0%,#07090b 55%)}
+.ph .split .pic{max-height:520px}
+.ph h1{font-size:clamp(44px,6vw,76px);text-transform:uppercase;font-weight:800}
+.ph h1 em{color:var(--blue);font-style:italic}
+.ph p{font-size:19px;color:#c9d6dd;max-width:52ch;margin:22px 0 0;line-height:1.65}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:clamp(40px,5vw,64px) 0 6px}
+.filters button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:#0c1116;color:#fff;font:600 15px Inter;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--blue);color:#02131b;border-color:var(--blue)}
+.day{font:800 32px/1 "Barlow Condensed";text-transform:uppercase;margin:56px 0 20px;display:flex;align-items:center;gap:12px}
+.day::after{content:"";flex:1;height:1px;background:var(--line)}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:clamp(16px,2.4vw,26px)}
+.grp{border:1px solid var(--line);background:#0c1116;border-radius:18px;padding:clamp(22px,2.6vw,30px);display:flex;flex-direction:column;gap:12px}
+.grp .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.age{font:800 28px/1 "Barlow Condensed";text-transform:uppercase}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:#103b1f;color:#7fe39b;white-space:nowrap}
+.tag.wl{background:#3a2c05;color:#ffd36b}
+.grp .when{font-weight:700;font-size:17px}
+.grp .where{color:var(--mute);font-size:15px}
+.grp .fee{font-size:15px}.grp .fee b{color:var(--blue)}
+.grp .btn{justify-content:center;margin-top:4px}
+.grp .btn.wl{background:transparent;border:2px solid #ffd36b;color:#ffd36b}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+.focus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,26px);margin-top:clamp(32px,5vw,56px)}
+@media(max-width:820px){.focus{grid-template-columns:1fr}}
+.focus div{background:#0c1116;border:1px solid var(--line);border-radius:18px;padding:clamp(22px,2.6vw,32px)}
+.focus h3{font-size:26px;text-transform:uppercase;margin-bottom:6px}
+.focus p{margin:0;color:var(--mute);font-size:15px}
+</style>
+<section id="p-group-sessions" class="hide">
+ <div class="ph"><div class="wrap"><div class="split"><div><p class="kick">Group Sessions</p><h1>High intensity. <em>Small groups.</em></h1><p>Every session is fast, competitive and built to maximise ball touches, with real coaching for every child. Spaces are limited.</p><a class="btn pri" href="#groups" style="margin-top:24px" onclick="document.getElementById('groupList').scrollIntoView({behavior:'smooth'});return false">See groups &amp; book →</a></div><div class="pic"><img src="img/onevone.jpg" alt="Coach demonstrating a move to a young player under floodlights" loading="lazy" style="object-position:50% 45%"></div></div></div></div>
+ <div class="wrap" style="padding-bottom:30px">
+  <div class="focus">
+   <div><h3>Ball mastery</h3><p>Close control, first touch and confidence with the ball under pressure.</p></div>
+   <div><h3>1v1 duels</h3><p>Beating defenders and winning the ball back, in game-like situations.</p></div>
+   <div><h3>Game scenarios</h3><p>2v2 and 3v3 games that build awareness and decision making.</p></div>
+  </div>
+  <div class="filters" id="ageF" role="group" aria-label="Filter by age group"></div>
+  <div id="groupList"></div>
+  <p class="note" id="liveNote"></p>
+ </div>
+</section>
+
+<style>
+.report{border-radius:18px;overflow:hidden;border:1px solid var(--line);margin-top:26px;background:#fff;color:#111}
+.report .hd{background:#000;color:#fff;display:flex;align-items:center;gap:14px;padding:16px 20px}
+.report .hd img{width:58px;height:48px}
+.report .hd b{display:block;color:var(--blue);font-size:13px}.report .hd strong{font-size:20px}
+.report .row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);border-top:1px solid #e3e8ec}
+.report .row div:first-child{display:flex;align-items:center;gap:10px;font-weight:700;background:#eaf4fb;padding:18px 22px;font-size:14px}
+.report .row span.n{background:#29a9e0;color:#fff;font-weight:800;padding:2px 8px;border-radius:4px;font-size:13px}
+.report .row div:last-child{padding:18px 22px;font-size:15px;color:#333;line-height:1.6}
+@media(max-width:600px){.report .row{grid-template-columns:1fr}}
+.grade{display:inline-block;padding:2px 10px;border-radius:4px;font-weight:700;font-size:13px;margin:2px 4px 2px 0}
+</style>
+<section id="p-match-analysis" class="hide">
+ <div class="ph"><div class="wrap"><div class="split"><div><p class="kick">Match Analysis</p><h1>See their game through a <em>coach’s eyes</em></h1><p>Personal analysis of your child’s real matches, with clear coaching points and one focus at a time, so every game becomes a step forward.</p>
+  <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:26px"><a class="btn pri" href="mailto:info@pregamefootball.com?subject=Match%20analysis" data-ma>Enquire about match analysis →</a><span id="maPrice2" style="font-weight:700"></span></div></div><div class="pic"><img src="img/coach-balls.jpg" alt="PreGame coach watching play, holding two footballs" loading="lazy" style="object-position:50% 30%"></div></div></div></div>
+ <div class="band" style="padding-top:40px"><div class="wrap">
+  <h2 class="h2">How it <em>works</em></h2>
+  <div class="steps">
+   <div><h3>Send the game</h3><p>Share the link to your child’s match footage, from Veo, XbotGo or a phone recording.</p></div>
+   <div><h3>A coach watches</h3><p>We watch the full game and pick out the moments that matter.</p></div>
+   <div><h3>Get the report</h3><p>A branded report with a summary, best moments and one clear development focus.</p></div>
+   <div><h3>See the progress</h3><p>Each report reviews how the last focus went, so you can see improvement game by game.</p></div>
+  </div>
+  <h2 class="h2" style="margin-top:60px">What’s in each <em>report</em></h2>
+  <div class="report" aria-label="Example layout of a report">
+   <div class="hd"><img alt="" id="logo2"><div><b>PREGAME FOOTBALL</b><strong>POST-GAME ANALYSIS</strong></div></div>
+   <div class="row"><div><span class="n">01</span>Game summary</div><div>What the coach saw: strengths, habits and what’s holding them back, in plain language.</div></div>
+   <div class="row"><div><span class="n">02</span>Great moments</div><div>A highlights reel of the best things they did in the game.</div></div>
+   <div class="row"><div><span class="n">03</span>Current focus</div><div>How they did on the focus from their last report, graded each game: <span class="grade" style="background:#ff9900">Needs Work</span><span class="grade" style="background:#ffd23f">Getting There</span><span class="grade" style="background:#8bd35a">Good</span><span class="grade" style="background:#29a9e0;color:#fff">Excellent</span></div></div>
+   <div class="row"><div><span class="n">04</span>Next focus</div><div>One clear thing to work on, why it matters, and a thought to take into training and match day.</div></div>
+  </div>
+ </div></div>
+ <div class="band" style="padding-top:0"><div class="wrap"><div class="cta"><h2 class="h2">Get their first report</h2><p>Sign up in a couple of minutes, then send us their next game.</p><a class="btn" href="mailto:info@pregamefootball.com?subject=Match%20analysis" data-ma>Enquire about match analysis →</a></div></div></div>
+</section>
+
+<section id="p-about" class="hide">
+ <div class="ph"><div class="wrap"><div class="split"><div><p class="kick">About us</p><h1>Developing the <em>next generation</em></h1><p>PreGame Football helps young players develop technically, tactically and mentally, through high-intensity sessions in small groups where every child gets coached.</p></div><div class="pic"><img src="img/coach-day.jpg" alt="PreGame coach setting up a drill on the pitch" loading="lazy" style="object-position:50% 55%"></div></div></div></div>
+ <div class="band" style="padding-top:40px"><div class="wrap">
+  <div class="focus">
+   <div><h3>Technical</h3><p>Intensive ball work and skill development, with the touches young players need to get better.</p></div>
+   <div><h3>Tactical</h3><p>Game-realistic scenarios that teach players to read the game and make better decisions.</p></div>
+   <div><h3>Mental</h3><p>Confidence, composure and a love for the game, built in a supportive, high-energy environment.</p></div>
+  </div>
+  <div style="margin-top:40px;max-width:70ch">
+   <h2 class="h2">Our <em>coaching</em></h2>
+   <p style="font-size:18px;color:#c9d6dd">PreGame Football was founded by Ollie Eagle, a former academy player at West Ham United and AFC Bournemouth. Every session is planned around player development, and every player is coached, not just supervised.</p>
+   <p style="font-size:18px;color:#c9d6dd">Questions? Email <a href="mailto:info@pregamefootball.com" style="color:var(--blue)">info@pregamefootball.com</a>.</p>
+  </div>
+ </div></div>
+ <div class="band" style="padding-top:0"><div class="wrap"><div class="cta"><h2 class="h2">Come and try a session</h2><p>The first session is free, with no commitment.</p><a class="btn" href="#group-sessions">See all groups →</a></div></div></div>
+</section>
+
+<style>
+.bk{max-width:760px;margin:0 auto;padding:clamp(40px,6vw,80px) 0}
+.bk .back{color:var(--mute);text-decoration:none;font-weight:600;display:inline-block;margin-bottom:22px}
+.bk h1{font-size:clamp(40px,6vw,64px);text-transform:uppercase;font-weight:800}
+.bk .sess{display:flex;flex-wrap:wrap;gap:10px 22px;color:#c9d6dd;margin:16px 0 30px;font-weight:600}
+.form{background:#0c1116;border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,40px)}
+.form fieldset{border:0;padding:0;margin:0 0 30px}
+.form legend{font:800 26px/1 "Barlow Condensed";text-transform:uppercase;color:var(--blue);margin-bottom:16px;padding:0}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:600px){.f2{grid-template-columns:1fr}}
+.form label{display:block;font-size:14px;font-weight:600;color:#c9d6dd;margin-bottom:6px}
+.form input,.form select,.form textarea{width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:1px solid #2a3742;background:#070b0e;color:#fff;font:16px Inter,sans-serif}
+.form input:focus,.form select:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.fld{margin-bottom:14px}
+.player{border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.player .ph2{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700;color:var(--blue)}
+.linkbtn{background:none;border:0;color:var(--blue);font:700 15px Inter;cursor:pointer;padding:8px 0}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#c9d6dd;margin:12px 0}
+.check input{width:22px;min-height:22px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.err{background:#3d1414;color:#ffb3b3;border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.done{text-align:center;padding:clamp(50px,8vw,100px) 20px}
+.done .tick{width:84px;height:84px;border-radius:50%;background:var(--blue);display:grid;place-items:center;margin:0 auto 24px;font-size:44px;color:#02131b;font-weight:800}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:16px;z-index:50}
+.modal>div{background:#0f151a;border:1px solid var(--line);border-radius:18px;max-width:720px;width:100%;max-height:86vh;overflow:auto;padding:clamp(22px,4vw,36px)}
+.modal h2{font-size:34px;text-transform:uppercase;margin-bottom:10px}.modal h3{font-size:22px;margin:20px 0 6px;text-transform:uppercase}
+.modal p{color:#c9d6dd;font-size:15px}
+</style>
+<section id="p-book" class="hide"><div class="wrap"><div class="bk" id="bkBody"></div></div></section>
+<div class="modal hide" id="termsM" role="dialog" aria-modal="true" aria-labelledby="tmT"><div><div id="termsBody"><p>Loading…</p></div><button class="btn pri" id="termsClose" style="margin-top:16px">Close</button></div></div>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:clamp(48px,6vw,72px) 0 36px;margin-top:0}
+footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:700px){footer .cols{grid-template-columns:1fr}}
+footer a{display:block;color:var(--mute);text-decoration:none;padding:4px 0}footer a:hover{color:#fff}
+footer h4{margin:0 0 8px;font-size:15px}
+.legal{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:30px;font-size:13px;color:#6f808b}
+.adminbtn{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);color:#9fb0bb;text-decoration:none;font-size:13px;font-weight:600}
+.adminbtn:hover{color:#fff;border-color:#fff}
+</style>
+<footer><div class="wrap">
+ <div class="cols">
+  <div><img id="logo3" alt="PreGame Football" style="width:72px;height:60px"><p class="mute" style="font-size:14px">Small-group football training and match analysis for young players in Essex.</p></div>
+  <div><h4>Explore</h4><a href="#group-sessions">Group Sessions</a><a href="#match-analysis">Match Analysis</a><a href="#about">About</a></div>
+  <div><h4>Parents</h4><a href="#group-sessions">Book a free taster</a><a href="#terms" data-terms>Terms &amp; Conditions</a><a href="mailto:info@pregamefootball.com">info@pregamefootball.com</a></div>
+ </div>
+ <div class="legal"><span>© <span id="yr"></span> PreGame Football</span><a class="adminbtn" href="https://claude.ai/artifact/6okuJFk7rRLHYNRHJx3FhH">Admin</a></div>
+</div></footer>
+
+<script>
+{
+let GROUPS=[{"id": "6adf4234272394cb748874c4", "age": "U8-U10", "day": "Monday", "start": "17:00", "end": "18:00", "venue": "The Brentwood Centre (Astro Pitch)", "pc": "CM15 9NN", "fee": 59.99, "full": false}, {"id": "6a54d36b2ebebc18e8039929", "age": "U8-U10", "day": "Monday", "start": "18:00", "end": "19:00", "venue": "The Brentwood Centre (Astro Pitch)", "pc": "CM15 9NN", "fee": 59.99, "full": true}, {"id": "6a82c2d3d482cca4265d8c06", "age": "U8-U10", "day": "Monday", "start": "18:00", "end": "19:00", "venue": "The Brentwood Centre (Astro Pitch)", "pc": "CM15 9NN", "fee": 59.99, "full": true}, {"id": "6adf20d2ca33d8fe221ecf64", "age": "U5-U8", "day": "Wednesday", "start": "17:00", "end": "18:00", "venue": "The Brentwood Centre (Astro Pitch)", "pc": "CM15 9NN", "fee": 59.99, "full": true}, {"id": "6ab3b9df452ff6ecbccfa46c", "age": "U8-U10", "day": "Wednesday", "start": "18:00", "end": "19:00", "venue": "The Brentwood Centre (Astro Pitch)", "pc": "CM15 9NN", "fee": 59.99, "full": true}, {"id": "6ad9c8a13e848e67f2a4b6fb", "age": "U8-U10", "day": "Wednesday", "start": "18:00", "end": "19:00", "venue": "The Brentwood Centre (Astro Pitch)", "pc": "CM15 9NN", "fee": 59.99, "full": true}, {"id": "6a9e8ed5daddb0bac89202c6", "age": "U8-U10", "day": "Thursday", "start": "17:30", "end": "18:30", "venue": "Blackmore Sports and Social Club (Astro)", "pc": "CM4 0QW", "fee": 59.99, "full": false}, {"id": "6ad9c8d1c846acaec3c1f372", "age": "U8-U10", "day": "Thursday", "start": "17:30", "end": "18:30", "venue": "Blackmore Sports and Social Club (Astro)", "pc": "CM4 0QW", "fee": 59.99, "full": false}, {"id": "6ac645fd52c39ceec8516f99", "age": "Girls U12-U14", "day": "Friday", "start": "18:30", "end": "19:30", "venue": "Blackmore Sports & Social Club", "pc": "CM4 0QW", "fee": 59.99, "full": true}];
+const API='https://pregame-skill-train.base44.app/api/apps/698da1c5497fcf6af385b03b',APPID='698da1c5497fcf6af385b03b';
+const H={'X-App-Id':APPID,'Content-Type':'application/json'};
+let TERMS=null;
+const UPDATED="",AFEE=79.99;
+
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const logo=$('#logo').src;$('#logo2').src=logo;$('#logo3').src=logo;
+$('#yr').textContent=new Date().getFullYear();
+const minFee=Math.min(...GROUPS.map(g=>g.fee));
+$('#gsPrice').textContent=`From £${minFee.toFixed(2)} a month`;
+$('#maPrice').textContent=`£${AFEE.toFixed(2)} a month`;$('#maPrice2').textContent=`£${AFEE.toFixed(2)} a month`;
+
+const ages=[...new Set(GROUPS.map(g=>g.age))];let af='All';
+$('#ageF').innerHTML=['All',...ages].map(a=>`<button aria-pressed="${a==='All'}" data-a="${esc(a)}">${a==='All'?'All ages':esc(a)}</button>`).join('');
+$('#ageF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;af=b.dataset.a;$('#ageF').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawGroups()});
+function drawGroups(){const list=GROUPS.filter(g=>af==='All'||g.age===af).sort((a,b)=>DAYS.indexOf(a.day)-DAYS.indexOf(b.day)||a.start.localeCompare(b.start));let d='',h='';
+ list.forEach(g=>{if(g.day!==d){if(d)h+='</div>';d=g.day;h+=`<h3 class="day">${esc(d)}</h3><div class="groups">`}
+  h+=`<div class="grp"><div class="top"><span class="age">${esc(g.age)}</span><span class="tag${g.full?' wl':''}">${g.full?'Waiting list':'Spaces available'}</span></div><div class="when">${esc(g.day)} · ${esc(g.start)}–${esc(g.end)}</div><div class="where">${esc(g.venue)}, ${esc(g.pc)}</div><div class="fee"><b>£${g.fee.toFixed(2)}</b>/month after your free taster</div><a class="btn ${g.full?'wl':'pri'}" href="#book-${encodeURIComponent(g.id)}">${g.full?'Join the waiting list':'Book free taster →'}</a></div>`});
+ if(d)h+='</div>';$('#groupList').innerHTML=h||'<p class="mute">No groups for that age right now.</p>'}
+drawGroups();
+
+/* live groups from your booking data (falls back to the saved list) */
+const pc=x=>String(x||'').toUpperCase().replace(/\s+/g,'').replace(/^(.+)(\d[A-Z]{2})$/,'$1 $2');
+async function loadLive(){try{const r=await fetch(API+'/entities/GroupSession',{headers:H});if(!r.ok)throw 0;const d=await r.json();const list=Array.isArray(d)?d:(d.items||d.entities||[]);if(!list.length)throw 0;
+ GROUPS=list.map(s=>({id:s.id,age:/girls/i.test(s.sessionName||'')?'Girls '+(s.ageGroup||''):(s.ageGroup||''),day:s.dayOfWeek,start:s.startTime,end:s.endTime,venue:s.venue,pc:pc(s.postcode),fee:+s.monthlyFee||0,full:!!s.waitingListEnabled,startDate:s.startDate}));
+ drawGroups();$('#liveNote').textContent='';if(location.hash.startsWith('#book-'))drawBook(decodeURIComponent(location.hash.slice(6)))}catch(e){}}
+loadLive();
+function upcoming(dayOfWeek,count,startDate){const di=DAYS.map(d=>d).indexOf(dayOfWeek);const js=(di+1)%7;const r=[];let s=new Date();s.setHours(0,0,0,0);if(startDate){const p=new Date(startDate+'T00:00:00');if(p>s)s=p}for(let i=0;i<120&&r.length<count;i++){const c=new Date(s);c.setDate(s.getDate()+i);if(c.getDay()===js)r.push(c)}return r}
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let players=1;
+function playerHtml(i){return `<div class="player" data-p="${i}"><div class="ph2"><span>Player ${i+1}</span>${i?`<button type="button" class="linkbtn" data-rmp>Remove</button>`:''}</div>
+ <div class="f2"><div class="fld"><label>First name</label><input name="pf" required autocomplete="off"></div><div class="fld"><label>Last name</label><input name="pl" required autocomplete="off"></div></div>
+ <div class="f2"><div class="fld"><label>Date of birth</label><input name="pd" type="date" required></div><div class="fld"><label>Ability level</label><select name="pa"><option>Beginner</option><option>Intermediate</option><option>High Level</option><option>Academy</option></select></div></div>
+ <div class="fld"><label>Any medical conditions (optional)</label><input name="pm"></div>
+ <div class="fld"><label>Emergency contact</label><input name="pe" required placeholder="Name and phone number"></div></div>`}
+function drawBook(id){const g=GROUPS.find(x=>x.id===id);const el=$('#bkBody');
+ if(!g){el.innerHTML='<a class="back" href="#group-sessions">← All groups</a><p>That group isn’t available any more. <a href="#group-sessions" style="color:var(--blue)">See all groups</a>.</p>';return}
+ const ds=upcoming(g.day,6,g.startDate);
+ el.innerHTML=`<a class="back" href="#group-sessions">← All groups</a><p class="kick">${g.full?'Join the waiting list':'Book a free taster'}</p><h1>${esc(g.age)} · ${esc(g.day)}</h1>
+ <div class="sess"><span>${esc(g.start)}–${esc(g.end)}</span><span>${esc(g.venue)}, ${esc(g.pc)}</span><span style="color:var(--blue)">£${g.fee.toFixed(2)}/month after your free taster</span></div>
+ ${g.full?'<p style="color:#ffd36b;font-weight:600;margin-bottom:22px">This group is full right now. Fill this in to join the waiting list and we’ll be in touch as soon as a space opens.</p>':''}
+ <form class="form" id="bkForm" novalidate>
+ <div id="bkErr"></div>
+ ${g.full?'':`<fieldset><legend>Taster session date</legend><div class="fld"><label for="td">Choose a date</label><select id="td" name="td" required><option value="">Select a date</option>${ds.map(d=>`<option value="${iso(d)}">${d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</option>`).join('')}</select></div></fieldset>`}
+ <fieldset><legend>Parent details</legend>
+  <div class="f2"><div class="fld"><label for="f1">First name</label><input id="f1" name="f1" required autocomplete="given-name"></div><div class="fld"><label for="f2">Last name</label><input id="f2" name="f2" required autocomplete="family-name"></div></div>
+  <div class="f2"><div class="fld"><label for="em">Email</label><input id="em" name="em" type="email" required autocomplete="email"></div><div class="fld"><label for="ph">Phone number</label><input id="ph" name="ph" type="tel" required autocomplete="tel"></div></div>
+  <div class="fld"><label for="ad">Home address</label><input id="ad" name="ad" required autocomplete="street-address"></div>
+  <div class="f2"><div class="fld"><label for="pcd">Postcode</label><input id="pcd" name="pcd" required autocomplete="postal-code"></div><div class="fld"><label for="ar">Area</label><input id="ar" name="ar" required placeholder="e.g. Brentwood"></div></div>
+ </fieldset>
+ <fieldset><legend>Player details</legend><div id="plist">${playerHtml(0)}</div><button type="button" class="linkbtn" id="addP">+ Add another player</button></fieldset>
+ <fieldset><legend>Additional information</legend>
+  <label class="check"><input type="checkbox" id="optout"> Please tick if you do not want your child in any photos or videos taken at the session</label>
+  <label class="check"><input type="checkbox" id="terms" required> <span>I agree to the <a href="#terms" data-terms style="color:var(--blue)">terms and conditions</a></span></label>
+  <div class="fld" style="margin-top:14px"><label for="nt">Anything else we should know? (optional)</label><input id="nt" name="nt"></div>
+ </fieldset>
+ <button class="btn pri" id="bkGo" style="width:100%;justify-content:center;min-height:56px;font-size:17px">${g.full?'Join the waiting list':'Book my free taster'}</button>
+ </form>`;
+ players=1;
+ $('#addP').addEventListener('click',()=>{$('#plist').insertAdjacentHTML('beforeend',playerHtml(players++))});
+ $('#plist').addEventListener('click',e=>{if(e.target.closest('[data-rmp]'))e.target.closest('.player').remove()});
+ $('#bkForm').addEventListener('submit',e=>submitBook(e,g));
+}
+async function submitBook(e,g){e.preventDefault();const f=e.target,err=$('#bkErr');err.innerHTML='';
+ const bad=[...f.querySelectorAll('[required]')].find(x=>x.type==='checkbox'?!x.checked:!x.value.trim());
+ if(bad){err.innerHTML=`<div class="err">${bad.id==='terms'?'Please agree to the terms and conditions.':'Please fill in every required box.'}</div>`;bad.focus();return}
+ if(!/^\S+@\S+\.\S+$/.test(f.em.value.trim())){err.innerHTML='<div class="err">Please check the email address.</div>';f.em.focus();return}
+ const ps=[...f.querySelectorAll('.player')].map(p=>({playerFirstName:p.querySelector('[name=pf]').value.trim(),playerLastName:p.querySelector('[name=pl]').value.trim(),playerDob:p.querySelector('[name=pd]').value,abilityLevel:p.querySelector('[name=pa]').value,medicalConditions:p.querySelector('[name=pm]').value.trim(),emergencyContact:p.querySelector('[name=pe]').value.trim()}));
+ const body={sessionId:g.id,parentFirstName:f.f1.value.trim(),parentLastName:f.f2.value.trim(),parentEmail:f.em.value.trim(),parentPhone:f.ph.value.trim(),parentAddress:f.ad.value.trim(),postcode:f.pcd.value.trim(),area:f.ar.value.trim(),additionalNotes:f.nt.value.trim(),tasterSessionDate:g.full?'':(f.td?f.td.value:''),termsAccepted:true,photoConsent:!$('#optout').checked,players:ps};
+ const btn=$('#bkGo');btn.disabled=true;btn.textContent='Booking…';
+ try{const r=await fetch(API+'/functions/submitGroupSignup',{method:'POST',headers:H,body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));const out=d.data||d;
+  if(!r.ok||out.error)throw new Error(out.error||'Booking failed');
+  const wl=!!out.isWaitingList;const date=body.tasterSessionDate?new Date(body.tasterSessionDate+'T00:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'';
+  $('#bkBody').innerHTML=`<div class="done"><div class="tick">✓</div><h1>${wl?'You’re on the waiting list':'You’re booked in!'}</h1><p style="font-size:19px;color:#c9d6dd;max-width:46ch;margin:18px auto 28px">${wl?'We’ll be in touch as soon as a space opens up.':`See you on ${esc(date)} at ${esc(g.start)}, ${esc(g.venue)}. Please arrive 10 minutes early with water and suitable footwear.`} We’ve emailed your confirmation to ${esc(body.parentEmail)}.</p><a class="btn pri" href="#home">Back to home</a></div>`;scrollTo(0,0);
+ }catch(x){btn.disabled=false;btn.textContent=g.full?'Join the waiting list':'Book my free taster';err.innerHTML=`<div class="err">Sorry, that didn’t go through (${esc(x.message||'connection problem')}). Please try again, or email info@pregamefootball.com.</div>`}}
+/* terms */
+async function openTerms(){$('#termsM').classList.remove('hide');if(!TERMS){try{const r=await fetch(API+'/entities/TermsConfig',{headers:H});const d=await r.json();const l=Array.isArray(d)?d:(d.items||[]);TERMS=l[0]||null}catch(e){}}
+ $('#termsBody').innerHTML=TERMS?`<h2 id="tmT">${esc(TERMS.title)}</h2><p>${esc(TERMS.intro||'')}</p>${(TERMS.sections||[]).map(s=>`<h3>${esc(s.title)}</h3>${(s.paragraphs||[]).map(p=>`<p>${esc(p)}</p>`).join('')}`).join('')}`:'<h2 id="tmT">Terms &amp; conditions</h2><p>Couldn’t load the terms right now. Please email info@pregamefootball.com and we’ll send them to you.</p>'}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-terms]');if(t){e.preventDefault();openTerms()}});
+$('#termsClose').addEventListener('click',()=>{$('#termsM').classList.add('hide');if(location.hash==='#terms')history.back()});
+$('#termsM').addEventListener('click',e=>{if(e.target.id==='termsM')$('#termsClose').click()});
+/* connection check: #selftest sends an empty booking, which is refused, so nothing is created */
+async function selfTest(){document.body.insertAdjacentHTML('afterbegin','<pre id="st" style="position:fixed;z-index:99;top:80px;left:10px;right:10px;background:#000;color:#0f0;padding:16px;border-radius:10px;font-size:14px;white-space:pre-wrap">Testing…</pre>');const o=[];
+ try{const r=await fetch(API+'/entities/GroupSession',{headers:H});const d=await r.json();o.push('GROUPS: '+r.status+' '+((Array.isArray(d)?d:(d.items||[])).length)+' groups')}catch(e){o.push('GROUPS: blocked '+e)}
+ try{const r=await fetch(API+'/functions/submitGroupSignup',{method:'POST',headers:H,body:'{}'});o.push('BOOKING: '+r.status+' '+(await r.text()).slice(0,120))}catch(e){o.push('BOOKING: blocked '+e)}
+ $('#st').textContent=o.join('\n')}
+
+const pages=['home','group-sessions','match-analysis','about','book'];
+function route(){let h=location.hash.slice(1);if(h==='terms'){openTerms();return}if(h==='selftest'){selfTest();return}let p=pages.includes(h)?h:'home';if(h.startsWith('book-')){p='book';drawBook(decodeURIComponent(h.slice(5)))}pages.forEach(x=>$('#p-'+x).classList.toggle('hide',x!==p));document.querySelectorAll('nav.main a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('#mnav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+$('#burger').addEventListener('click',()=>{const o=$('#mnav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)});
+}
+</script>
+</body>
+</html>

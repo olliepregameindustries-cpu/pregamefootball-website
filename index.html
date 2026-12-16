@@ -46,13 +46,13 @@ nav.main a[aria-current=page]{color:#fff;border-color:var(--blue)}
  <div class="wrap bar">
   <a class="brand" href="#home"><img id="logo" alt="" src="img/logo.png"><span>PREGAME FOOTBALL</span></a>
   <nav class="main" aria-label="Main">
-   <a href="#home">Home</a><a href="#group-sessions">Group Sessions</a><a href="#match-analysis">Match Analysis</a><a href="#about">About</a>
+   <a href="#home">Home</a><a href="#group-sessions">Group Sessions</a><a href="#match-analysis">Match Analysis</a><a href="#about">About</a><a href="#account">My Account</a>
   </nav>
   <a class="btn pri" href="#group-sessions" data-groups>Book a free taster</a>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
  </div>
  <nav class="mnav" id="mnav" aria-label="Mobile">
-  <a href="#home">Home</a><a href="#group-sessions">Group Sessions</a><a href="#match-analysis">Match Analysis</a><a href="#about">About</a><a href="#group-sessions" style="color:var(--blue)">Book a free taster</a>
+  <a href="#home">Home</a><a href="#group-sessions">Group Sessions</a><a href="#match-analysis">Match Analysis</a><a href="#about">About</a><a href="#account">My Account</a><a href="#group-sessions" style="color:var(--blue)">Book a free taster</a>
  </nav>
 </header>
 
@@ -258,8 +258,22 @@ nav.main a[aria-current=page]{color:#fff;border-color:var(--blue)}
 .modal>div{background:#0f151a;border:1px solid var(--line);border-radius:18px;max-width:720px;width:100%;max-height:86vh;overflow:auto;padding:clamp(22px,4vw,36px)}
 .modal h2{font-size:34px;text-transform:uppercase;margin-bottom:10px}.modal h3{font-size:22px;margin:20px 0 6px;text-transform:uppercase}
 .modal p{color:#c9d6dd;font-size:15px}
+.modal .bm{position:relative;max-width:640px}
+.bm .x{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:#1a232b;color:#fff;font-size:18px;cursor:pointer}
+.prog{display:flex;gap:6px;margin:4px 48px 22px 0}.prog i{flex:1;height:5px;border-radius:9px;background:#1f2a33}.prog i.on{background:var(--blue)}
+.bm h2{font-size:clamp(30px,5vw,40px);text-transform:uppercase;margin-bottom:6px}
+.bm .sub{color:#c9d6dd;margin-bottom:20px;font-size:15px}
+.bm .form{background:none;border:0;padding:0}
+.row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.row2 .btn{flex:1;justify-content:center}
+.btn.ghost{background:#1a232b;color:#fff}
+.tabs{display:flex;gap:6px;background:#070b0e;border-radius:99px;padding:5px;margin-bottom:18px}.tabs button{flex:1;min-height:44px;border:0;border-radius:99px;background:none;color:#c9d6dd;font:700 15px Inter;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--blue);color:#02131b}
+.ok{background:#103b1f;color:#9ff0b5;border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.bkc{border:1px solid var(--line);background:#0c1116;border-radius:18px;padding:22px;margin-bottom:14px}
+.bkc h3{font-size:28px;text-transform:uppercase}.bkc .meta{color:#c9d6dd;font-size:15px;margin:6px 0 14px}
+
 </style>
-<section id="p-book" class="hide"><div class="wrap"><div class="bk" id="bkBody"></div></div></section>
+<section id="p-account" class="hide"><div class="wrap"><div class="bk" id="acBody"></div></div></section>
+<div class="modal hide" id="bookM" role="dialog" aria-modal="true" aria-label="Book a free taster"><div class="bm"><button class="x" id="bmX" aria-label="Close">✕</button><div id="bmBody"></div></div></div>
 <div class="modal hide" id="termsM" role="dialog" aria-modal="true" aria-labelledby="tmT"><div><div id="termsBody"><p>Loading…</p></div><button class="btn pri" id="termsClose" style="margin-top:16px">Close</button></div></div>
 </main>
 
@@ -277,7 +291,7 @@ footer h4{margin:0 0 8px;font-size:15px}
  <div class="cols">
   <div><img id="logo3" alt="PreGame Football" style="width:72px;height:60px"><p class="mute" style="font-size:14px">Small-group football training and match analysis for young players in Essex.</p></div>
   <div><h4>Explore</h4><a href="#group-sessions">Group Sessions</a><a href="#match-analysis">Match Analysis</a><a href="#about">About</a></div>
-  <div><h4>Parents</h4><a href="#group-sessions">Book a free taster</a><a href="#terms" data-terms>Terms &amp; Conditions</a><a href="mailto:info@pregamefootball.com">info@pregamefootball.com</a></div>
+  <div><h4>Parents</h4><a href="#group-sessions">Book a free taster</a><a href="#account">My Account</a><a href="#terms" data-terms>Terms &amp; Conditions</a><a href="mailto:info@pregamefootball.com">info@pregamefootball.com</a></div>
  </div>
  <div class="legal"><span>© <span id="yr"></span> PreGame Football</span><a class="adminbtn" href="https://claude.ai/artifact/6okuJFk7rRLHYNRHJx3FhH">Admin</a></div>
 </div></footer>
@@ -312,7 +326,7 @@ drawGroups();
 const pc=x=>String(x||'').toUpperCase().replace(/\s+/g,'').replace(/^(.+)(\d[A-Z]{2})$/,'$1 $2');
 async function loadLive(){try{const r=await fetch(API+'/entities/GroupSession',{headers:H});if(!r.ok)throw 0;const d=await r.json();const list=Array.isArray(d)?d:(d.items||d.entities||[]);if(!list.length)throw 0;
  GROUPS=list.map(s=>({id:s.id,age:/girls/i.test(s.sessionName||'')?'Girls '+(s.ageGroup||''):(s.ageGroup||''),day:s.dayOfWeek,start:s.startTime,end:s.endTime,venue:s.venue,pc:pc(s.postcode),fee:+s.monthlyFee||0,full:!!s.waitingListEnabled,startDate:s.startDate}));
- drawGroups();$('#liveNote').textContent='';if(location.hash.startsWith('#book-'))drawBook(decodeURIComponent(location.hash.slice(6)))}catch(e){}}
+ drawGroups();$('#liveNote').textContent='';}catch(e){}}
 loadLive();
 function upcoming(dayOfWeek,count,startDate){const di=DAYS.map(d=>d).indexOf(dayOfWeek);const js=(di+1)%7;const r=[];let s=new Date();s.setHours(0,0,0,0);if(startDate){const p=new Date(startDate+'T00:00:00');if(p>s)s=p}for(let i=0;i<120&&r.length<count;i++){const c=new Date(s);c.setDate(s.getDate()+i);if(c.getDay()===js)r.push(c)}return r}
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -322,46 +336,109 @@ function playerHtml(i){return `<div class="player" data-p="${i}"><div class="ph2
  <div class="f2"><div class="fld"><label>Date of birth</label><input name="pd" type="date" required></div><div class="fld"><label>Ability level</label><select name="pa"><option>Beginner</option><option>Intermediate</option><option>High Level</option><option>Academy</option></select></div></div>
  <div class="fld"><label>Any medical conditions (optional)</label><input name="pm"></div>
  <div class="fld"><label>Emergency contact</label><input name="pe" required placeholder="Name and phone number"></div></div>`}
-function drawBook(id){const g=GROUPS.find(x=>x.id===id);const el=$('#bkBody');
- if(!g){el.innerHTML='<a class="back" href="#group-sessions">← All groups</a><p>That group isn’t available any more. <a href="#group-sessions" style="color:var(--blue)">See all groups</a>.</p>';return}
- const ds=upcoming(g.day,6,g.startDate);
- el.innerHTML=`<a class="back" href="#group-sessions">← All groups</a><p class="kick">${g.full?'Join the waiting list':'Book a free taster'}</p><h1>${esc(g.age)} · ${esc(g.day)}</h1>
- <div class="sess"><span>${esc(g.start)}–${esc(g.end)}</span><span>${esc(g.venue)}, ${esc(g.pc)}</span><span style="color:var(--blue)">£${g.fee.toFixed(2)}/month after your free taster</span></div>
- ${g.full?'<p style="color:#ffd36b;font-weight:600;margin-bottom:22px">This group is full right now. Fill this in to join the waiting list and we’ll be in touch as soon as a space opens.</p>':''}
- <form class="form" id="bkForm" novalidate>
- <div id="bkErr"></div>
- ${g.full?'':`<fieldset><legend>Taster session date</legend><div class="fld"><label for="td">Choose a date</label><select id="td" name="td" required><option value="">Select a date</option>${ds.map(d=>`<option value="${iso(d)}">${d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</option>`).join('')}</select></div></fieldset>`}
+/* ---------- accounts (your booking system's parent logins) ---------- */
+const TK='pgf_token';
+let token=null,me=null;try{token=localStorage.getItem(TK)}catch(e){}
+const authH=()=>token?{...H,Authorization:'Bearer '+token}:H;
+async function call(path,opt={}){const r=await fetch(API+path,{method:opt.method||'GET',headers:opt.auth===false?H:authH(),body:opt.body?JSON.stringify(opt.body):undefined});let d={};try{d=await r.json()}catch(e){}
+ if(!r.ok||(d&&d.error)){const m=(d&&(d.message||d.detail||d.error))||('Error '+r.status);const e=new Error(typeof m==='string'?m:JSON.stringify(m));e.status=r.status;throw e}return d}
+function setToken(t){token=t;try{t?localStorage.setItem(TK,t):localStorage.removeItem(TK)}catch(e){}}
+async function whoami(){if(!token)return null;try{me=await call('/entities/User/me');return me}catch(e){if(e.status===401||e.status===403)setToken(null);me=null;return null}}
+async function login(email,password){const d=await call('/auth/login',{method:'POST',auth:false,body:{email,password}});if(!d.access_token)throw new Error('Login failed');setToken(d.access_token);me=d.user||await whoami();return me}
+const errBox=(m)=>`<div class="err">${esc(m)}</div>`;
+const nice=m=>/invalid|incorrect|wrong|401/i.test(m)?'That email and password don’t match. Try again or reset your password.':/exist|already/i.test(m)?'There’s already an account with that email. Choose “I have an account” to log in.':/otp|code/i.test(m)?'That code didn’t work. Check the email and try again.':m;
+/* account form, used in the booking overlay and on My Account */
+function accountForm(el,mode,onDone,emailPre){
+ const draw=(m,note)=>{mode=m;el.innerHTML=`<div class="tabs" role="group"><button type="button" data-m="new" aria-pressed="${m==='new'||m==='code'}">Create account</button><button type="button" data-m="login" aria-pressed="${m==='login'||m==='reset'}">I have an account</button></div><div id="afMsg">${note||''}</div>`+
+ (m==='new'?`<form class="form" id="af"><div class="f2"><div class="fld"><label for="an">Your full name</label><input id="an" required autocomplete="name"></div><div class="fld"><label for="ae">Email</label><input id="ae" type="email" required autocomplete="email" value="${esc(emailPre||'')}"></div></div><div class="f2"><div class="fld"><label for="ap">Create a password</label><input id="ap" type="password" required minlength="8" autocomplete="new-password"></div><div class="fld"><label for="ap2">Confirm password</label><input id="ap2" type="password" required autocomplete="new-password"></div></div><p class="mute" style="font-size:14px">At least 8 characters. We’ll email you a code to confirm it’s you.</p><button class="btn pri" style="width:100%;justify-content:center">Create my account</button></form>`
+ :m==='code'?`<form class="form" id="af"><p>We’ve emailed a code to <b>${esc(emailPre)}</b>. Enter it below.</p><div class="fld"><label for="ac">Code</label><input id="ac" inputmode="numeric" autocomplete="one-time-code" required></div><button class="btn pri" style="width:100%;justify-content:center">Confirm</button><button type="button" class="linkbtn" id="resend">Send the code again</button></form>`
+ :m==='reset'?`<form class="form" id="af"><div class="fld"><label for="re">Email</label><input id="re" type="email" required value="${esc(emailPre||'')}"></div><button class="btn pri" style="width:100%;justify-content:center">Email me a reset link</button><button type="button" class="linkbtn" data-m="login">Back to log in</button></form>`
+ :`<form class="form" id="af"><div class="fld"><label for="le">Email</label><input id="le" type="email" required autocomplete="email" value="${esc(emailPre||'')}"></div><div class="fld"><label for="lp">Password</label><input id="lp" type="password" required autocomplete="current-password"></div><button class="btn pri" style="width:100%;justify-content:center">Log in</button><button type="button" class="linkbtn" data-m="reset">Forgot password?</button></form>`);
+ el.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>draw(b.dataset.m)));
+ const f=el.querySelector('#af'),msg=el.querySelector('#afMsg'),btn=f.querySelector('.btn');
+ const busy=(on,t)=>{btn.disabled=on;if(t)btn.textContent=t};
+ if(m==='code')el.querySelector('#resend').addEventListener('click',async()=>{try{await call('/auth/resend-otp',{method:'POST',auth:false,body:{email:emailPre}});msg.innerHTML='<div class="ok">New code sent.</div>'}catch(e){msg.innerHTML=errBox(nice(e.message))}});
+ f.addEventListener('submit',async e=>{e.preventDefault();msg.innerHTML='';
+  try{
+   if(m==='new'){const em=f.ae.value.trim(),pw=f.ap.value;if(!f.an.value.trim()||!/^\S+@\S+\.\S+$/.test(em)){msg.innerHTML=errBox('Please enter your name and a valid email.');return}if(pw.length<8){msg.innerHTML=errBox('Your password needs at least 8 characters.');return}if(pw!==f.ap2.value){msg.innerHTML=errBox('The passwords don’t match.');return}
+    busy(true,'Creating…');const d=await call('/auth/register',{method:'POST',auth:false,body:{email:em,password:pw,full_name:f.an.value.trim()}});
+    if(d&&d.access_token){setToken(d.access_token);me=d.user||await whoami();return onDone(me)}
+    window.__pw=pw;emailPre=em;draw('code')}
+   else if(m==='code'){busy(true,'Checking…');const d=await call('/auth/verify-otp',{method:'POST',auth:false,body:{email:emailPre,otp_code:f.ac.value.trim()}});
+    if(d&&d.access_token){setToken(d.access_token);me=d.user||await whoami()}else{await login(emailPre,window.__pw)}window.__pw=null;onDone(me)}
+   else if(m==='reset'){busy(true,'Sending…');await call('/auth/reset-password-request',{method:'POST',auth:false,body:{email:f.re.value.trim()}});draw('login','<div class="ok">If that email has an account, a reset link is on its way.</div>')}
+   else{busy(true,'Logging in…');await login(f.le.value.trim(),f.lp.value);onDone(me)}
+  }catch(x){msg.innerHTML=errBox(nice(x.message));busy(false,m==='new'?'Create my account':m==='code'?'Confirm':m==='reset'?'Email me a reset link':'Log in')}
+ })};
+ draw(mode);
+}
+/* ---------- booking overlay ---------- */
+const bm=$('#bookM'),bmBody=$('#bmBody');let bk=null;
+function closeBook(){bm.classList.add('hide');document.body.style.overflow='';if(location.hash.startsWith('#book-'))history.replaceState(null,'','#group-sessions')}
+$('#bmX').addEventListener('click',closeBook);bm.addEventListener('click',e=>{if(e.target===bm)closeBook()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!bm.classList.contains('hide'))closeBook()});
+function prog(n){return `<div class="prog">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`}
+async function openBook(id){const g=GROUPS.find(x=>x.id===id);if(!g){location.hash='group-sessions';return}
+ bk={g,date:''};bm.classList.remove('hide');document.body.style.overflow='hidden';
+ if(location.hash==='#book-'+id)history.replaceState(null,'','#group-sessions');
+ if(!$('#p-group-sessions').classList.contains('hide')){}else{pages.forEach(x=>$('#p-'+x).classList.toggle('hide',x!=='group-sessions'))}
+ stepWhen()}
+function head(n,t,sub){const g=bk.g;return prog(n)+`<p class="kick">${esc(g.age)} · ${esc(g.day)} ${esc(g.start)}–${esc(g.end)}</p><h2>${t}</h2><p class="sub">${sub}</p>`}
+function stepWhen(){const g=bk.g;
+ if(g.full){bmBody.innerHTML=head(1,'Join the waiting list',`This group is full right now. Join the waiting list and we’ll be in touch as soon as a space opens. ${esc(g.venue)}.`)+`<div class="row2"><button class="btn pri" id="nx">Continue</button></div>`}
+ else{const ds=upcoming(g.day,6,g.startDate);bmBody.innerHTML=head(1,'Book your free taster',`${esc(g.venue)}, ${esc(g.pc)} · then £${g.fee.toFixed(2)}/month if you join.`)+`<div class="form"><div id="wErr"></div><div class="fld"><label for="td">Choose your taster date</label><select id="td">${'<option value="">Select a date</option>'+ds.map(d=>`<option value="${iso(d)}" ${bk.date===iso(d)?'selected':''}>${d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</option>`).join('')}</select></div></div><div class="row2"><button class="btn pri" id="nx">Continue</button></div>`}
+ $('#nx').addEventListener('click',async()=>{if(!g.full){bk.date=$('#td').value;if(!bk.date){$('#wErr').innerHTML=errBox('Please choose a date.');return}}const u=await whoami();if(u)stepDetails();else stepAccount()});
+}
+function stepAccount(){bmBody.innerHTML=head(2,'Create your account','You’ll use this to manage your booking in My Account.')+'<div id="accBox"></div><button class="linkbtn" id="bk1">← Back</button>';
+ accountForm($('#accBox'),'new',()=>stepDetails());$('#bk1').addEventListener('click',stepWhen)}
+function stepDetails(){const g=bk.g;const n=(me&&me.full_name||'').trim().split(/\s+/);
+ bmBody.innerHTML=head(3,'Your details',`Signed in as ${esc(me&&me.email||'')}.`)+`<form class="form" id="bkForm" novalidate><div id="bkErr"></div>
  <fieldset><legend>Parent details</legend>
-  <div class="f2"><div class="fld"><label for="f1">First name</label><input id="f1" name="f1" required autocomplete="given-name"></div><div class="fld"><label for="f2">Last name</label><input id="f2" name="f2" required autocomplete="family-name"></div></div>
-  <div class="f2"><div class="fld"><label for="em">Email</label><input id="em" name="em" type="email" required autocomplete="email"></div><div class="fld"><label for="ph">Phone number</label><input id="ph" name="ph" type="tel" required autocomplete="tel"></div></div>
-  <div class="fld"><label for="ad">Home address</label><input id="ad" name="ad" required autocomplete="street-address"></div>
-  <div class="f2"><div class="fld"><label for="pcd">Postcode</label><input id="pcd" name="pcd" required autocomplete="postal-code"></div><div class="fld"><label for="ar">Area</label><input id="ar" name="ar" required placeholder="e.g. Brentwood"></div></div>
+  <div class="f2"><div class="fld"><label for="f1">First name</label><input id="f1" required autocomplete="given-name" value="${esc(n[0]||'')}"></div><div class="fld"><label for="f2">Last name</label><input id="f2" required autocomplete="family-name" value="${esc(n.slice(1).join(' '))}"></div></div>
+  <div class="fld"><label for="ph">Phone number</label><input id="ph" type="tel" required autocomplete="tel"></div>
+  <div class="fld"><label for="ad">Home address</label><input id="ad" required autocomplete="street-address"></div>
+  <div class="f2"><div class="fld"><label for="pcd">Postcode</label><input id="pcd" required autocomplete="postal-code"></div><div class="fld"><label for="ar">Area</label><input id="ar" required placeholder="e.g. Brentwood"></div></div>
  </fieldset>
  <fieldset><legend>Player details</legend><div id="plist">${playerHtml(0)}</div><button type="button" class="linkbtn" id="addP">+ Add another player</button></fieldset>
  <fieldset><legend>Additional information</legend>
   <label class="check"><input type="checkbox" id="optout"> Please tick if you do not want your child in any photos or videos taken at the session</label>
   <label class="check"><input type="checkbox" id="terms" required> <span>I agree to the <a href="#terms" data-terms style="color:var(--blue)">terms and conditions</a></span></label>
-  <div class="fld" style="margin-top:14px"><label for="nt">Anything else we should know? (optional)</label><input id="nt" name="nt"></div>
+  <div class="fld" style="margin-top:14px"><label for="nt">Anything else we should know? (optional)</label><input id="nt"></div>
  </fieldset>
- <button class="btn pri" id="bkGo" style="width:100%;justify-content:center;min-height:56px;font-size:17px">${g.full?'Join the waiting list':'Book my free taster'}</button>
- </form>`;
- players=1;
- $('#addP').addEventListener('click',()=>{$('#plist').insertAdjacentHTML('beforeend',playerHtml(players++))});
+ <button class="btn pri" id="bkGo" style="width:100%;justify-content:center;min-height:56px;font-size:17px">${g.full?'Join the waiting list':'Confirm my free taster'}</button></form>`;
+ players=1;$('#addP').addEventListener('click',()=>{$('#plist').insertAdjacentHTML('beforeend',playerHtml(players++))});
  $('#plist').addEventListener('click',e=>{if(e.target.closest('[data-rmp]'))e.target.closest('.player').remove()});
- $('#bkForm').addEventListener('submit',e=>submitBook(e,g));
+ $('#bkForm').addEventListener('submit',submitBook);
 }
-async function submitBook(e,g){e.preventDefault();const f=e.target,err=$('#bkErr');err.innerHTML='';
+async function submitBook(e){e.preventDefault();const f=e.target,err=$('#bkErr'),g=bk.g;err.innerHTML='';
  const bad=[...f.querySelectorAll('[required]')].find(x=>x.type==='checkbox'?!x.checked:!x.value.trim());
- if(bad){err.innerHTML=`<div class="err">${bad.id==='terms'?'Please agree to the terms and conditions.':'Please fill in every required box.'}</div>`;bad.focus();return}
- if(!/^\S+@\S+\.\S+$/.test(f.em.value.trim())){err.innerHTML='<div class="err">Please check the email address.</div>';f.em.focus();return}
+ if(bad){err.innerHTML=errBox(bad.id==='terms'?'Please agree to the terms and conditions.':'Please fill in every required box.');bad.focus();return}
  const ps=[...f.querySelectorAll('.player')].map(p=>({playerFirstName:p.querySelector('[name=pf]').value.trim(),playerLastName:p.querySelector('[name=pl]').value.trim(),playerDob:p.querySelector('[name=pd]').value,abilityLevel:p.querySelector('[name=pa]').value,medicalConditions:p.querySelector('[name=pm]').value.trim(),emergencyContact:p.querySelector('[name=pe]').value.trim()}));
- const body={sessionId:g.id,parentFirstName:f.f1.value.trim(),parentLastName:f.f2.value.trim(),parentEmail:f.em.value.trim(),parentPhone:f.ph.value.trim(),parentAddress:f.ad.value.trim(),postcode:f.pcd.value.trim(),area:f.ar.value.trim(),additionalNotes:f.nt.value.trim(),tasterSessionDate:g.full?'':(f.td?f.td.value:''),termsAccepted:true,photoConsent:!$('#optout').checked,players:ps};
+ const body={sessionId:g.id,parentFirstName:f.f1.value.trim(),parentLastName:f.f2.value.trim(),parentEmail:me.email,parentPhone:f.ph.value.trim(),parentAddress:f.ad.value.trim(),postcode:f.pcd.value.trim(),area:f.ar.value.trim(),additionalNotes:f.nt.value.trim(),tasterSessionDate:g.full?'':bk.date,termsAccepted:true,photoConsent:!$('#optout').checked,players:ps};
  const btn=$('#bkGo');btn.disabled=true;btn.textContent='Booking…';
- try{const r=await fetch(API+'/functions/submitGroupSignup',{method:'POST',headers:H,body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));const out=d.data||d;
-  if(!r.ok||out.error)throw new Error(out.error||'Booking failed');
-  const wl=!!out.isWaitingList;const date=body.tasterSessionDate?new Date(body.tasterSessionDate+'T00:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'';
-  $('#bkBody').innerHTML=`<div class="done"><div class="tick">✓</div><h1>${wl?'You’re on the waiting list':'You’re booked in!'}</h1><p style="font-size:19px;color:#c9d6dd;max-width:46ch;margin:18px auto 28px">${wl?'We’ll be in touch as soon as a space opens up.':`See you on ${esc(date)} at ${esc(g.start)}, ${esc(g.venue)}. Please arrive 10 minutes early with water and suitable footwear.`} We’ve emailed your confirmation to ${esc(body.parentEmail)}.</p><a class="btn pri" href="#home">Back to home</a></div>`;scrollTo(0,0);
- }catch(x){btn.disabled=false;btn.textContent=g.full?'Join the waiting list':'Book my free taster';err.innerHTML=`<div class="err">Sorry, that didn’t go through (${esc(x.message||'connection problem')}). Please try again, or email info@pregamefootball.com.</div>`}}
+ try{const out=await call('/functions/submitGroupSignup',{method:'POST',body});const wl=!!(out.isWaitingList||(out.data&&out.data.isWaitingList));
+  const date=bk.date?new Date(bk.date+'T00:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'';
+  bmBody.innerHTML=`<div class="done" style="padding:30px 0"><div class="tick">✓</div><h2>${wl?'You’re on the waiting list':'You’re booked in!'}</h2><p class="sub" style="max-width:42ch;margin:12px auto 24px">${wl?'We’ll be in touch as soon as a space opens up.':`See you on ${esc(date)} at ${esc(g.start)}, ${esc(g.venue)}. Please arrive 10 minutes early with water and suitable footwear.`} A confirmation is on its way to ${esc(me.email)}.</p><div class="row2"><a class="btn pri" href="#account" id="toAcc">View in My Account</a><button class="btn ghost" id="cl2">Close</button></div></div>`;
+  $('#cl2').addEventListener('click',closeBook);$('#toAcc').addEventListener('click',()=>{bm.classList.add('hide');document.body.style.overflow=''});
+ }catch(x){btn.disabled=false;btn.textContent=g.full?'Join the waiting list':'Confirm my free taster';err.innerHTML=errBox(`Sorry, that didn’t go through (${x.message}). Please try again, or email info@pregamefootball.com.`)}}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#book-"]');if(a){e.preventDefault();openBook(decodeURIComponent(a.getAttribute('href').slice(6)))}});
+/* ---------- My Account ---------- */
+const STAT=p=>{const s=p.paymentStatus;if(s==='active')return['Signed up','#103b1f','#9ff0b5','signed'];if(s==='overdue')return['Payment missed','#3d1414','#ffb3b3','signed'];if(s==='cancelled')return['Unsubscribed','#1f2a33','#9fb0bb','off'];if(p.isWaitingList)return['Waiting list','#3a2c05','#ffd36b','wait'];const t=new Date();t.setHours(0,0,0,0);return p.tasterSessionDate&&new Date(p.tasterSessionDate+'T00:00:00')<t?['Ready to join','#0d2c3d','#8fd4f5','join']:['Taster booked','#0d2c3d','#8fd4f5','join']};
+async function drawAccount(){const el=$('#acBody');el.innerHTML='<p class="mute">Loading…</p>';const u=await whoami();
+ if(!u){el.innerHTML='<p class="kick">My Account</p><h1>Log in</h1><p class="mute" style="margin:12px 0 24px">See your bookings, join after your taster, and manage your membership.</p><div class="form" style="max-width:520px" id="acForm"></div>';accountForm($('#acForm'),'login',()=>drawAccount());return}
+ el.innerHTML=`<p class="kick">My Account</p><div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap"><h1>Your bookings</h1><button class="btn ghost" id="lo">Log out</button></div><p class="mute" style="margin:10px 0 26px">Signed in as ${esc(u.email)}</p><div id="acMsg"></div><div id="acList"><p class="mute">Loading your bookings…</p></div><a class="btn pri" href="#group-sessions" style="margin-top:10px">Book another session</a>`;
+ $('#lo').addEventListener('click',()=>{setToken(null);me=null;drawAccount()});
+ if(/paid/.test(location.search))$('#acMsg').innerHTML='<div class="ok">Payment received, thank you. Your place is confirmed.</div>';
+ try{const q=encodeURIComponent(JSON.stringify({bookedByUserEmail:u.email}));const d=await call('/entities/GroupPlayer?q='+q);const list=(Array.isArray(d)?d:(d.items||[])).filter(p=>!p.isDeleted&&(p.bookedByUserEmail||'').toLowerCase()===u.email.toLowerCase());
+  $('#acList').innerHTML=list.length?list.map(p=>{const g=GROUPS.find(x=>x.id===p.sessionId)||{};const[l,bg,fg,k]=STAT(p);
+   return `<div class="bkc"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap"><h3>${esc(p.playerName)}</h3><span class="tag" style="background:${bg};color:${fg}">${l}</span></div><div class="meta">${g.day?`${esc(g.age)} · ${esc(g.day)} ${esc(g.start)}–${esc(g.end)} · ${esc(g.venue)}`:'Group session'}${p.tasterSessionDate?`<br>Taster: ${new Date(p.tasterSessionDate+'T00:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}`:''}</div>
+   ${k==='join'?`<button class="btn pri" data-join="${esc(p.id)}">Join now${g.fee?` · £${g.fee.toFixed(2)}/month`:''}</button>`:k==='signed'?`<button class="btn ghost" data-unsub="${esc(p.id)}">Unsubscribe</button>`:''}</div>`}).join(''):'<div class="bkc"><p style="margin:0">No bookings on this account yet.</p></div>';
+ }catch(x){$('#acList').innerHTML=errBox('Couldn’t load your bookings ('+x.message+'). Please try again.')}
+}
+$('#acBody').addEventListener('click',async e=>{const j=e.target.closest('[data-join]'),u=e.target.closest('[data-unsub]');
+ if(j){j.disabled=true;j.textContent='Opening secure payment…';try{const d=await call('/functions/createGroupCheckout',{method:'POST',body:{playerId:j.dataset.join}});const url=d.url||(d.data&&d.data.url);if(!/^https:\/\/checkout\.stripe\.com\//.test(url||''))throw new Error('Payment page unavailable');location.href=url}catch(x){j.disabled=false;j.textContent='Join now';$('#acMsg').innerHTML=errBox(x.message)}}
+ if(u){if(!u.dataset.sure){u.dataset.sure=1;u.textContent='Tap again to stop payments';u.style.color='#ffb3b3';return}u.disabled=true;try{await call('/functions/cancelGroupSubscription',{method:'POST',body:{playerId:u.dataset.unsub}});drawAccount()}catch(x){u.disabled=false;$('#acMsg').innerHTML=errBox(x.message)}}
+});
+
 /* terms */
 async function openTerms(){$('#termsM').classList.remove('hide');if(!TERMS){try{const r=await fetch(API+'/entities/TermsConfig',{headers:H});const d=await r.json();const l=Array.isArray(d)?d:(d.items||[]);TERMS=l[0]||null}catch(e){}}
  $('#termsBody').innerHTML=TERMS?`<h2 id="tmT">${esc(TERMS.title)}</h2><p>${esc(TERMS.intro||'')}</p>${(TERMS.sections||[]).map(s=>`<h3>${esc(s.title)}</h3>${(s.paragraphs||[]).map(p=>`<p>${esc(p)}</p>`).join('')}`).join('')}`:'<h2 id="tmT">Terms &amp; conditions</h2><p>Couldn’t load the terms right now. Please email info@pregamefootball.com and we’ll send them to you.</p>'}
@@ -374,8 +451,8 @@ async function selfTest(){document.body.insertAdjacentHTML('afterbegin','<pre id
  try{const r=await fetch(API+'/functions/submitGroupSignup',{method:'POST',headers:H,body:'{}'});o.push('BOOKING: '+r.status+' '+(await r.text()).slice(0,120))}catch(e){o.push('BOOKING: blocked '+e)}
  $('#st').textContent=o.join('\n')}
 
-const pages=['home','group-sessions','match-analysis','about','book'];
-function route(){let h=location.hash.slice(1);if(h==='terms'){openTerms();return}if(h==='selftest'){selfTest();return}let p=pages.includes(h)?h:'home';if(h.startsWith('book-')){p='book';drawBook(decodeURIComponent(h.slice(5)))}pages.forEach(x=>$('#p-'+x).classList.toggle('hide',x!==p));document.querySelectorAll('nav.main a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('#mnav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');scrollTo(0,0)}
+const pages=['home','group-sessions','match-analysis','about','account'];
+function route(){let h=location.hash.slice(1);if(h==='terms'){openTerms();return}if(h==='selftest'){selfTest();return}let p=pages.includes(h)?h:'home';if(h.startsWith('book-')){openBook(decodeURIComponent(h.slice(5)));return}if(p==='account')drawAccount();pages.forEach(x=>$('#p-'+x).classList.toggle('hide',x!==p));document.querySelectorAll('nav.main a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('#mnav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 $('#burger').addEventListener('click',()=>{const o=$('#mnav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)});
 }
